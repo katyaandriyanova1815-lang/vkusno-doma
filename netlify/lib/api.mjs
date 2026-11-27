@@ -24,7 +24,11 @@ export function auth(req) {
 }
 
 // Профиль пользователя в хранилище users: создаётся при первом обращении, обновляется время визита.
+// Учёт пользователя не должен мешать основному действию: ошибка записывается в журнал и не прерывает запрос.
 export async function touchUser(u) {
+  try { return await saveUser(u); } catch (e) { console.error('[vkusno-doma] touchUser', e); return null; }
+}
+async function saveUser(u) {
   const users = await store('users');
   const now = new Date().toISOString();
   const old = await users.get(u.id);
@@ -42,3 +46,10 @@ export async function readJson(req, max = 64 * 1024) {
 }
 
 export function signSession(user) { return session.sign(user); }
+
+// Обёртка обработчика: любая непредвиденная ошибка записывается в журнал функции (Netlify → Logs → Functions)
+// и возвращается клиенту как понятный JSON с кодом 500, а не как обрыв с кодом 502.
+export const handler = fn => async req => {
+  try { return await fn(req); }
+  catch (e) { console.error('[vkusno-doma]', new URL(req.url).pathname, e); return json(500, { error: 'Временная ошибка сервера. Попробуйте ещё раз через несколько секунд.' }); }
+};

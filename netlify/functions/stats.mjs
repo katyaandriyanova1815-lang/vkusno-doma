@@ -1,11 +1,11 @@
 // GET /.netlify/functions/stats?scope=me|admin&from=YYYY-MM-DD&to=YYYY-MM-DD&group=day|week|month
 // scope=me — только заказы текущего пользователя; scope=admin — все заказы, только для администратора.
 // Всё считается из сохранённых заказов в момент запроса.
-import { json, auth } from '../lib/api.mjs';
+import { json, auth, handler } from '../lib/api.mjs';
 import { all } from '../lib/db.mjs';
 import { computeStats, parsePeriod } from '../lib/logic.mjs';
 
-export default async req => {
+export default handler(async req => {
   if (req.method !== 'GET') return json(405, { error: 'Только GET' });
   const u = auth(req);
   if (!u) return json(401, { error: 'Нужно войти в аккаунт' });
@@ -19,4 +19,4 @@ export default async req => {
   }
   const mine = (await all('orders')).filter(o => o.userId === u.id);
   return json(200, computeStats(mine, period));
-};
+});

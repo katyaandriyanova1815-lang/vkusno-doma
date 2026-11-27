@@ -2,11 +2,11 @@
 //   GET              — заказы текущего пользователя (история). С ?all=1 — все заказы, только для администратора.
 //   POST             — оформить заказ из корзины. Заказ привязывается к пользователю из подписанной сессии.
 //   PATCH ?id=<id>   — сменить статус заказа, только для администратора.
-import { json, auth, touchUser, readJson } from '../lib/api.mjs';
+import { json, auth, touchUser, readJson, handler } from '../lib/api.mjs';
 import { store, all } from '../lib/db.mjs';
 import { buildOrder, STATUSES } from '../lib/logic.mjs';
 
-export default async req => {
+export default handler(async req => {
   const u = auth(req);
   if (!u) return json(401, { error: 'Нужно войти в аккаунт' });
   const url = new URL(req.url);
@@ -46,4 +46,4 @@ export default async req => {
   }
 
   return json(405, { error: 'Метод не поддерживается' });
-};
+});

@@ -1504,9 +1504,15 @@ $('#addr').value = store.get('addr', '');
 let ROLE = null, ROLE_ERR = '', SESSION_BAD = false;
 async function api(path, opts = {}) {
   if (!SESSION || !SESSION.token) { const e = new Error('Нужно войти в аккаунт'); e.status = 401; throw e; }
+  const get = !opts.method || opts.method === 'GET';
   let r;
-  try { r = await fetch(CONFIG.apiBase + path, { ...opts, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + SESSION.token } }); }
-  catch { const e = new Error('Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.'); e.status = 0; throw e; }
+  for (let attempt = 0; ; attempt++) {
+    try { r = await fetch(CONFIG.apiBase + path, { ...opts, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + SESSION.token } }); }
+    catch { if (get && attempt < 1) { await new Promise(ok => setTimeout(ok, 800)); continue; } const e = new Error('Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.'); e.status = 0; throw e; }
+    // Чтение данных при временной ошибке сервера повторяется один раз; заказ повторно не отправляется.
+    if (get && r.status >= 500 && attempt < 1) { await new Promise(ok => setTimeout(ok, 800)); continue; }
+    break;
+  }
   let data = null; try { data = await r.json(); } catch {}
   if (!r.ok) {
     if (r.status === 401) SESSION_BAD = true;

@@ -30,10 +30,10 @@ async function blobStore(name) {
   };
 }
 
-const cache = {};
+// Подключение к Netlify Blobs создаётся заново при каждом запросе: доступ к хранилищу Netlify выдаёт
+// на каждый вызов функции, и подключение, сохранённое от прошлого вызова, может перестать работать.
 export async function store(name) {
-  if (!cache[name]) cache[name] = process.env.LOCAL_DB_DIR ? fileStore(name) : await blobStore(name);
-  return cache[name];
+  return process.env.LOCAL_DB_DIR ? fileStore(name) : blobStore(name);
 }
 
 export async function all(name) {
