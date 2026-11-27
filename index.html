@@ -1412,7 +1412,6 @@ function renderAuthBody() {
       ${SESSION.token && !SESSION_BAD ? `<div class="filter-row"><a class="btn sm" href="#stats" data-dlg-link>Моя статистика</a>${ROLE === 'admin' ? '<a class="btn ghost sm" href="#admin" data-dlg-link>Статистика и аналитика</a>' : ''}</div>`
         : `<div class="msg err">${SESSION_BAD ? 'Сессия устарела.' : 'Вход выполнен без проверки сервером.'} Заказы и статистика доступны после повторного входа: нажмите «Выйти» и войдите снова.</div>`}
       <p class="muted small">Избранное, дневник калорий и корзина этого аккаунта хранятся отдельно от других пользователей этого браузера, заказы — на сервере.</p>
-      <p class="small muted">ID аккаунта: <code class="num" style="user-select:all">${esc(u.id)}</code> — его указывают в ADMIN_IDS, чтобы назначить администратора.</p>
       <button class="btn ghost" type="button" id="logout">Выйти</button>`;
     $('#logout').onclick = () => { try { localStorage.removeItem('vd_session'); } catch {} location.reload(); };
     $$('[data-dlg-link]', el).forEach(a => a.addEventListener('click', () => $('#authDlg').close()));
