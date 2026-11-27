@@ -117,7 +117,7 @@ label.lbl{display:block;font-size:.8rem;font-weight:800;color:var(--muted);margi
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
 .stat b{display:block;font-family:var(--display);font-size:1.7rem;letter-spacing:-.03em}
 .stat span{font-size:.82rem;color:var(--muted);font-weight:600}
-.filters{display:grid;gap:12px;margin-bottom:18px}
+.filters{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:18px}
 .filter-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .filter-row select{min-height:40px;padding:6px 12px;width:auto;border-radius:999px;font-weight:700;font-size:.88rem}
 .result-line{font-size:.9rem;color:var(--muted);margin-bottom:12px}
@@ -355,6 +355,80 @@ dialog.dlg::backdrop{background:rgba(20,12,6,.55)}
 .leaflet-popup-close-button{position:absolute;top:0;right:0;border:0;text-align:center;width:28px;height:28px;font:18px/28px var(--body);color:var(--muted);text-decoration:none;background:transparent}
 .leaflet-tooltip{position:absolute;padding:4px 8px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;white-space:nowrap;pointer-events:none;font-weight:700;font-size:.78rem;box-shadow:var(--shadow)}
 .leaflet-fade-anim .leaflet-popup{opacity:1;transition:opacity .2s linear}
+
+/* Корзина: количество, единицы, итоги */
+@media (max-width:560px){#cartForm{flex-wrap:wrap}#cartForm #cartIn{flex:1 1 100%}#cartForm #cartG{flex:1;max-width:none!important}}
+.cart-sum{display:flex;flex-wrap:wrap;gap:4px 14px;margin:12px 0 2px;font-size:.88rem;color:var(--muted)}
+.cart-sum b{color:var(--ink)}
+.rows li.ci .nm{flex:1;min-width:0;display:grid}
+.rows li.ci .nm small{font-size:.78rem;color:var(--muted)}
+.qty{display:inline-flex;align-items:stretch;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;flex-shrink:0;background:var(--surface)}
+.qty button{border:0;background:var(--surface-2);width:32px;min-height:34px;cursor:pointer;font-weight:800;font-size:1rem}
+.qty button:disabled{opacity:.4;cursor:default}
+.qty input{width:62px;border:0;text-align:center;background:transparent;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield;padding:0 2px}
+.qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.qty .u,.qty select{display:grid;place-items:center;padding:0 8px;font-size:.85rem;color:var(--muted);border:0;border-left:1px solid var(--line);background:transparent}
+@media (max-width:560px){.rows li.ci{flex-wrap:wrap}.rows li.ci .nm{flex:1 1 calc(100% - 90px)}.rows li.ci .qty{margin-left:34px}}
+.btn[disabled]{opacity:.65;cursor:progress}
+.spin{width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;display:inline-block;animation:spin .7s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:2s}}
+.msg{border-radius:var(--r-sm);padding:10px 12px;font-size:.88rem;margin-top:12px;display:grid;gap:6px}
+.msg.err{background:var(--paprika-soft);color:var(--ink)}
+.msg.ok{background:var(--herb-soft);color:var(--ink)}
+.msg ul{margin:0;padding-left:18px}
+.order details summary{cursor:pointer;color:var(--muted);font-weight:700}
+.order details ul{margin:6px 0 0;padding-left:18px}
+.order select.field{min-height:36px;padding:5px 10px;width:auto}
+
+/* Статистика */
+.viz{--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s-other:#a39a90;--grid:#eadfcf}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s-other:#6f665d;--grid:#342b23}}
+:root[data-theme="dark"] .viz{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s-other:#6f665d;--grid:#342b23}
+.st-filter{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:16px}
+.st-filter .dates{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.st-filter .dates .field{width:auto;min-height:38px;padding:6px 10px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:2px;background:var(--surface)}
+.seg button{border:0;background:transparent;border-radius:999px;padding:6px 12px;font-weight:700;font-size:.85rem;cursor:pointer;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.st-body{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;transition:opacity .2s}
+.st-body.loading{opacity:.55}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+.kpi .l{font-size:.8rem;font-weight:800;color:var(--muted)}
+.kpi .v{font-size:1.7rem;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.kpi .d{font-size:.8rem;color:var(--muted)}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.charts .wide{grid-column:1/-1}
+.chart-head{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-bottom:10px}
+.chart-head h2{font-size:1.05rem}
+.chart{position:relative;min-height:60px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart svg:focus-visible{outline:3px solid var(--paprika);outline-offset:4px}
+.chart text{font-family:var(--body);fill:var(--muted);font-size:12px}
+.chart text.v{fill:var(--ink);font-weight:700}
+.chart text.nm{fill:var(--ink)}
+.chart .hit{fill:transparent;cursor:default}
+.chart .bar{fill:var(--paprika)}
+.chart g.on .bar{opacity:.8}
+.viz-tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:.8rem;box-shadow:var(--shadow);white-space:nowrap;z-index:5;display:none;line-height:1.35}
+.viz-tip b{display:block;font-size:.95rem}
+.viz-tip .k{display:inline-block;width:12px;height:2px;vertical-align:middle;margin-right:6px;background:var(--paprika)}
+.donut-wrap{display:grid;grid-template-columns:minmax(140px,200px) minmax(0,1fr);gap:16px;align-items:center}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.86rem}
+.legend li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center}
+.legend .sw{width:12px;height:12px;border-radius:3px}
+.legend .num{color:var(--muted)}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:.88rem}
+.tbl th,.tbl td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{font-size:.76rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:800}
+.tbl td.n,.tbl th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+details.tbl-view{margin-top:10px}
+details.tbl-view summary{cursor:pointer;font-size:.85rem;font-weight:700;color:var(--muted)}
+.st-orders{display:grid;gap:10px}
+@media (max-width:900px){.charts{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.donut-wrap{grid-template-columns:minmax(0,1fr)}.donut-wrap svg{max-width:220px;margin:0 auto}.kpi .v{font-size:1.4rem}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 
 <header class="top">
@@ -486,15 +560,17 @@ dialog.dlg::backdrop{background:rgba(20,12,6,.55)}
   <section class="view" id="v-cart" hidden aria-labelledby="h-cart">
     <div class="view-head"><div><div class="eyebrow">Продукты с доставкой</div><h1 id="h-cart">Корзина</h1>
       <p>Добавляй ингредиенты из рецептов, продукты из справочника или отсканированные товары. Затем выбери сервис доставки и оформи заказ.</p></div>
-      <div class="filter-row"><button class="btn ghost sm" id="copyCart" type="button">Скопировать список</button><button class="btn ghost sm" id="clearCart" type="button">Очистить</button></div></div>
+      <div class="filter-row"><button class="btn ghost sm" id="copyCart" type="button">Скопировать список продуктов</button><button class="btn ghost sm" id="clearCart" type="button">Очистить корзину</button></div></div>
     <div class="cart-layout">
       <div class="panel">
         <form class="pick-input" id="cartForm" style="margin-bottom:6px">
           <input class="field" id="cartIn" list="prodList" placeholder="Продукт из справочника" autocomplete="off" aria-label="Продукт">
-          <input class="field num" id="cartG" type="number" min="1" placeholder="г" style="max-width:90px" aria-label="Вес в граммах">
+          <input class="field num" id="cartG" type="number" min="1" step="any" placeholder="Кол-во" style="max-width:100px" aria-label="Количество">
+          <select class="field" id="cartU" style="max-width:78px" aria-label="Единица измерения"><option>г</option></select>
           <button class="btn" type="submit" aria-label="Добавить">+</button>
         </form>
         <button class="btn ghost sm" type="button" id="cartScan" style="margin-top:4px">Сканировать штрихкод товара</button>
+        <div id="cartSum" class="cart-sum" aria-live="polite"></div>
         <div id="cartBody"></div>
       </div>
       <div style="display:grid;gap:16px">
@@ -505,11 +581,12 @@ dialog.dlg::backdrop{background:rgba(20,12,6,.55)}
             <div class="svc" id="svcList" role="radiogroup" aria-label="Сервис доставки"></div>
             <div><label class="lbl" for="addr">Адрес доставки</label><input class="field" id="addr" required placeholder="Город, улица, дом, квартира" autocomplete="street-address"></div>
             <div><label class="lbl" for="when">Когда привезти</label><select class="field" id="when"><option>Как можно скорее</option><option>Сегодня вечером</option><option>Завтра утром</option><option>Завтра вечером</option></select></div>
-            <button class="btn" type="submit">Оформить заказ</button>
+            <button class="btn" type="submit" id="orderBtn">Оформить заказ</button>
+            <p class="muted small">Заказ сохраняется в вашей истории и статистике. Оплата на сайте не проводится — оплатите покупку в выбранном сервисе.</p>
           </form>
           <div id="orderDone"></div>
         </div>
-        <div class="panel"><h2 style="font-size:1.1rem">Мои заказы</h2><div id="orders" style="display:grid;gap:10px;margin-top:10px"></div></div>
+        <div class="panel"><div class="sect-title"><h2 style="font-size:1.1rem">Мои заказы</h2><a class="small" href="#stats">Моя статистика →</a></div><div id="orders" style="display:grid;gap:10px;margin-top:10px"></div></div>
       </div>
     </div>
   </section>
@@ -541,6 +618,23 @@ dialog.dlg::backdrop{background:rgba(20,12,6,.55)}
         <div class="note map-note" id="mapNote">Нажми на точку города на карте или выбери его в поиске.</div>
       </div>
     </div>
+  </section>
+
+  <!-- Моя статистика -->
+  <section class="view" id="v-stats" hidden aria-labelledby="h-stats">
+    <div class="view-head"><div><div class="eyebrow">Личный кабинет</div><h1 id="h-stats">Моя статистика</h1>
+      <p>Считается на сервере по вашим оформленным заказам. Отменённые заказы не учитываются, суммы — по средним ценам Росстата.</p></div></div>
+    <div class="st-filter" id="f-me"></div>
+    <div class="st-body" id="b-me"></div>
+  </section>
+
+  <!-- Статистика и аналитика (администратор) -->
+  <section class="view" id="v-admin" hidden aria-labelledby="h-admin">
+    <div class="view-head"><div><div class="eyebrow">Администратор</div><h1 id="h-admin">Статистика и аналитика</h1>
+      <p>Все заказы всех пользователей. Данные обновляются автоматически каждые 30 секунд и сразу после нового заказа.</p></div>
+      <div class="filter-row"><span class="small muted" id="adminUpd" aria-live="polite"></span><button class="btn ghost sm" type="button" id="adminRefresh">Обновить</button></div></div>
+    <div class="st-filter" id="f-admin"></div>
+    <div class="st-body" id="b-admin"></div>
   </section>
 </main>
 
@@ -676,7 +770,7 @@ function route() {
   let view = h, rid = null;
   const m = h.match(/^recipe-(\d+)$/);
   if (m) { view = 'recipe'; rid = +m[1]; }
-  if (!['recipes', 'pick', 'calories', 'cart', 'stores', 'recipe'].includes(view)) view = 'recipes';
+  if (!['recipes', 'pick', 'calories', 'cart', 'stores', 'recipe', 'stats', 'admin'].includes(view)) view = 'recipes';
   $$('.view').forEach(v => v.hidden = v.id !== 'v-' + view);
   const navKey = view === 'recipe' ? null : view;
   $$('[data-v]').forEach(a => a.removeAttribute('aria-current'));
@@ -686,6 +780,8 @@ function route() {
   if (view === 'calories') renderDiary();
   if (view === 'cart') { renderCart(); renderOrders(); }
   if (view === 'stores') initStores();
+  if (view === 'stats') loadStats('me');
+  if (view === 'admin') loadStats('admin');
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
@@ -926,47 +1022,140 @@ function renderDiary() {
 }
 $('#meals').onclick = e => { const b = e.target.closest('[data-del]'); if (!b) return; const d = store.get('diary_' + calDay, []); d.splice(+b.dataset.del, 1); store.set('diary_' + calDay, d); renderDiary(); };
 
-// ---------- Список покупок ----------
+// ---------- Корзина ----------
+// Позиция корзины: { qty, unit: 'г' | 'мл' | 'шт', done, code? }. Единицы те же, что принимает сервер (netlify/lib/logic.mjs).
+const cap = n => n ? n[0].toUpperCase() + n.slice(1) : n;
+const unitsOf = n => P[n] ? (P[n].g === 'Вода' ? ['мл'] : [LIQUID.has(n) ? 'мл' : 'г', ...(P[n].w ? ['шт'] : [])]) : ['г', 'мл', 'шт'];
+function fmtQ(q, u) {
+  if (u === 'шт') return `${fmt(q)} шт`;
+  if (q >= 1000) return `${fmt1(q / 1000)} ${u === 'мл' ? 'л' : 'кг'}`;
+  return `${fmt1(q)} ${u}`;
+}
+const gramsOf = (n, x) => x.unit === 'шт' ? (P[n] && P[n].w ? x.qty * P[n].w : null) : x.qty;
+const costOf = (n, x) => { const g = gramsOf(n, x); return P[n] && P[n].pr && g != null ? P[n].pr * g / 1000 : null; };
+const stepOf = (u, q) => u === 'шт' ? 1 : q < 100 ? 10 : q < 1000 ? 50 : 100;
+const minOf = u => u === 'шт' ? 1 : 1;
+// Старый формат { g, pcs } переводится в { qty, unit } без потери количества.
+function migrateItem(n, x) {
+  if (x && x.unit && x.qty > 0) return x;
+  const units = unitsOf(n), w = P[n] && P[n].w;
+  let unit = units[0], qty = Math.round((x && x.g) || 0);
+  if (x && x.pcs && w && Math.abs(x.pcs * w - x.g) < 1) { unit = 'шт'; qty = Math.max(1, Math.ceil(x.pcs - 1e-9)); }
+  if (!qty) qty = unit === 'шт' ? 1 : 100;
+  return { qty, unit, done: !!(x && x.done), ...(x && x.code ? { code: x.code } : {}) };
+}
 let cart = store.get('cart', { items: {}, recipes: [] });
-function saveCart() { store.set('cart', cart); const n = Object.values(cart.items).filter(x => !x.done).length; $$('[data-cart-badge]').forEach(b => { b.textContent = n; b.dataset.n = n; }); }
+if (!cart || typeof cart.items !== 'object') cart = { items: {}, recipes: [] };
+if (!Array.isArray(cart.recipes)) cart.recipes = [];
+for (const n of Object.keys(cart.items)) cart.items[n] = migrateItem(n, cart.items[n]);
+const cartList = () => Object.entries(cart.items).filter(([, x]) => !x.done);
+function saveCart() { store.set('cart', cart); const n = cartList().length; $$('[data-cart-badge]').forEach(b => { b.textContent = n; b.dataset.n = n; }); }
+function addItem(n, qty, unit, extra = {}) {
+  const it = cart.items[n];
+  if (!it) { cart.items[n] = { qty, unit, done: false, ...extra }; return; }
+  it.done = false;
+  if (it.unit === unit) { it.qty = unit === 'шт' ? it.qty + qty : Math.round((it.qty + qty) * 10) / 10; return; }
+  const w = P[n] && P[n].w, base = unitsOf(n)[0];
+  const toBase = (q, u) => u === 'шт' && w ? q * w : q;
+  it.qty = Math.round(toBase(it.qty, it.unit) + toBase(qty, unit));
+  if (it.unit === 'шт') it.unit = base;
+}
 function addToCart(r, k) {
   for (const [n, g, pcs] of r.i) {
     if (!g || !isFood(n)) continue;
-    const it = cart.items[n] || (cart.items[n] = { g: 0, pcs: 0, done: false });
-    it.g += g * k; if (pcs) it.pcs += pcs * k; it.done = false;
+    if (pcs && P[n].w) addItem(n, Math.max(1, Math.ceil(pcs * k - 1e-9)), 'шт');
+    else addItem(n, Math.round(g * k), unitsOf(n)[0]);
   }
   if (!cart.recipes.includes(r.n)) cart.recipes.push(r.n);
   saveCart();
 }
+function fillUnits() {
+  const p = findProduct($('#cartIn').value), sel = $('#cartU'), prev = sel.value;
+  const units = p ? unitsOf(p) : ['г'];
+  sel.innerHTML = units.map(u => `<option>${u}</option>`).join('');
+  if (units.includes(prev)) sel.value = prev;
+}
+$('#cartIn').addEventListener('input', fillUnits);
+$('#cartIn').addEventListener('change', fillUnits);
 $('#cartForm').onsubmit = e => {
-  e.preventDefault(); const p = findProduct($('#cartIn').value); const g = +$('#cartG').value || 0;
-  if (!p) { toast('Выбери продукт из подсказок'); return; }
-  const it = cart.items[p] || (cart.items[p] = { g: 0, pcs: 0, done: false }); it.g += g || 0; it.done = false;
-  $('#cartIn').value = ''; $('#cartG').value = ''; saveCart(); renderCart();
+  e.preventDefault(); const p = findProduct($('#cartIn').value);
+  if (!p || !isFood(p)) { toast('Выбери продукт из подсказок'); return; }
+  const unit = unitsOf(p).includes($('#cartU').value) ? $('#cartU').value : unitsOf(p)[0];
+  let q = +$('#cartG').value;
+  if (!(q > 0)) q = unit === 'шт' ? 1 : 100;
+  if (unit === 'шт') q = Math.max(1, Math.round(q));
+  if (q > 100000) { toast('Слишком большое количество'); return; }
+  addItem(p, q, unit);
+  $('#cartIn').value = ''; $('#cartG').value = ''; fillUnits(); saveCart(); renderCart(); toast(`${cap(p)} — в корзине`);
 };
-function cartText() { return Object.entries(cart.items).filter(([, x]) => !x.done).map(([n, x]) => `— ${n}${x.g ? ': ' + fmtAmount(n, x.g, x.pcs && P[n] && P[n].w && Math.abs(x.pcs * P[n].w - x.g) < 1 ? x.pcs : null) : ''}${x.code ? ' (штрихкод ' + x.code + ')' : ''}`).join('\n'); }
-$('#copyCart').onclick = async () => { const t = cartText(); if (!t) { toast('Список пуст'); return; } try { await navigator.clipboard.writeText('Список покупок:\n' + t); toast('Список скопирован — можно вставить в мессенджер'); } catch { toast('Не удалось скопировать автоматически'); } };
+function productListText(rows) {
+  return 'Список продуктов:\n' + rows.map(([n, x], i) => `${i + 1}. ${cap(n)}${x.code ? ' (штрихкод ' + x.code + ')' : ''} — ${fmtQ(x.qty, x.unit)}.`).join('\n');
+}
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch {}
+  try {
+    const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok;
+  } catch { return false; }
+}
+$('#copyCart').onclick = async () => {
+  const rows = cartList(); if (!rows.length) { toast('Корзина пуста — копировать нечего'); return; }
+  toast(await copyText(productListText(rows)) ? 'Список продуктов скопирован' : 'Не удалось скопировать: браузер запретил доступ к буферу обмена');
+};
 let clearArmed = false;
 $('#clearCart').onclick = e => {
-  if (!clearArmed) { clearArmed = true; e.target.textContent = 'Точно очистить?'; setTimeout(() => { clearArmed = false; e.target.textContent = 'Очистить'; }, 3000); return; }
-  cart = { items: {}, recipes: [] }; saveCart(); renderCart(); clearArmed = false; e.target.textContent = 'Очистить';
+  if (!Object.keys(cart.items).length) { toast('Корзина уже пуста'); return; }
+  if (!clearArmed) { clearArmed = true; e.target.textContent = 'Точно очистить?'; setTimeout(() => { clearArmed = false; e.target.textContent = 'Очистить корзину'; }, 3000); return; }
+  cart = { items: {}, recipes: [] }; saveCart(); renderCart(); clearArmed = false; e.target.textContent = 'Очистить корзину'; toast('Корзина очищена');
 };
+function unitTotals(rows) {
+  const t = {}; rows.forEach(([, x]) => { t[x.unit] = (t[x.unit] || 0) + x.qty; });
+  return ['шт', 'г', 'мл'].filter(u => t[u]).map(u => fmtQ(t[u], u)).join(' · ');
+}
+function qtyControl(n, x) {
+  const st = stepOf(x.unit, x.qty), units = unitsOf(n);
+  const unit = units.length > 1 ? `<select data-unit="${esc(n)}" aria-label="Единица: ${esc(n)}">${units.map(u => `<option ${u === x.unit ? 'selected' : ''}>${u}</option>`).join('')}</select>` : `<span class="u">${x.unit}</span>`;
+  return `<div class="qty"><button type="button" data-dec="${esc(n)}" aria-label="Уменьшить: ${esc(n)}" ${x.qty <= minOf(x.unit) ? 'disabled' : ''}>−</button><input type="number" inputmode="decimal" min="1" step="${st}" value="${x.qty}" data-qin="${esc(n)}" aria-label="Количество: ${esc(n)}"><button type="button" data-inc="${esc(n)}" aria-label="Увеличить: ${esc(n)}">+</button>${unit}</div>`;
+}
 function renderCart() {
   const entries = Object.entries(cart.items);
   if (!entries.length) {
-    $('#cartBody').innerHTML = `<div class="empty"><b>Список пуст</b>Открой рецепт и нажми «В корзину», добавь продукт из справочника или отсканируй штрихкод.<div style="margin-top:14px"><a class="btn sm" href="#recipes">К рецептам</a></div></div>`;
+    $('#cartSum').innerHTML = '';
+    $('#cartBody').innerHTML = `<div class="empty"><b>Корзина пуста</b>Открой рецепт и нажми «В корзину», добавь продукт из справочника или отсканируй штрихкод.<div style="margin-top:14px"><a class="btn sm" href="#recipes">К рецептам</a></div></div>`;
   } else {
+    const active = cartList();
+    $('#cartSum').innerHTML = `<span>К покупке: <b class="num">${active.length}</b> ${plural(active.length, 'позиция', 'позиции', 'позиций')}</span>${active.length ? `<span class="num">${unitTotals(active)}</span>` : ''}${entries.length > active.length ? `<span>куплено: ${entries.length - active.length}</span>` : ''}`;
     const groups = {};
     entries.forEach(([n, x]) => (groups[P[n] ? P[n].g : (x.code ? 'Отсканированные товары' : 'Другое')] ||= []).push([n, x]));
     $('#cartBody').innerHTML = (cart.recipes.length ? `<p class="small muted" style="margin:8px 0">Для блюд: ${cart.recipes.map(esc).join(', ')}</p>` : '') +
-      Object.entries(groups).map(([g, list]) => `<div class="cart-group"><h3>${g}</h3><ul class="rows">${list.map(([n, x]) => `<li class="${x.done ? 'done' : ''}"><input type="checkbox" data-done="${esc(n)}" ${x.done ? 'checked' : ''} aria-label="Куплено: ${esc(n)}"><span class="nm">${esc(n[0].toUpperCase() + n.slice(1))}</span><span class="num muted">${x.g ? fmtAmount(n, x.g, x.pcs && P[n] && P[n].w && Math.abs(x.pcs * P[n].w - x.g) < 1 ? x.pcs : null) : ''}${P[n] && P[n].pr && x.g ? ` · ${fmt(P[n].pr * x.g / 1000)} ₽` : ''}</span><button class="icon-btn" type="button" data-rmc="${esc(n)}" aria-label="Удалить">${svg('trash')}</button></li>`).join('')}</ul></div>`).join('');
+      Object.entries(groups).map(([g, list]) => `<div class="cart-group"><h3>${esc(g)}</h3><ul class="rows">${list.map(([n, x]) => { const c = costOf(n, x);
+        return `<li class="ci ${x.done ? 'done' : ''}"><input type="checkbox" data-done="${esc(n)}" ${x.done ? 'checked' : ''} aria-label="Уже есть / куплено: ${esc(n)}"><span class="nm">${esc(cap(n))}<small class="num">${c != null ? `≈ ${fmt(c)} ₽` : 'цену покажет магазин'}</small></span>${qtyControl(n, x)}<button class="icon-btn" type="button" data-rmc="${esc(n)}" aria-label="Удалить: ${esc(n)}">${svg('trash')}</button></li>`; }).join('')}</ul></div>`).join('');
   }
   renderCartCost();
 }
+function setQty(n, q, focusSel) {
+  const x = cart.items[n]; if (!x) return;
+  if (!(q > 0)) q = minOf(x.unit);
+  x.qty = x.unit === 'шт' ? Math.max(1, Math.round(q)) : Math.min(100000, Math.max(1, Math.round(q * 10) / 10));
+  saveCart(); renderCart();
+  if (focusSel) { const el = $$(focusSel).find(b => b.dataset[focusSel.includes('dec') ? 'dec' : 'inc'] === n); if (el && !el.disabled) el.focus(); }
+}
 $('#cartBody').onclick = e => {
   const d = e.target.closest('[data-done]'); if (d) { cart.items[d.dataset.done].done = d.checked; saveCart(); renderCart(); return; }
-  const r = e.target.closest('[data-rmc]'); if (r) { delete cart.items[r.dataset.rmc]; if (!Object.keys(cart.items).length) cart.recipes = []; saveCart(); renderCart(); }
+  const inc = e.target.closest('[data-inc]'); if (inc) { const x = cart.items[inc.dataset.inc]; setQty(inc.dataset.inc, x.qty + stepOf(x.unit, x.qty), '[data-inc]'); return; }
+  const dec = e.target.closest('[data-dec]'); if (dec) { const x = cart.items[dec.dataset.dec]; const st = stepOf(x.unit, x.qty - 1); setQty(dec.dataset.dec, Math.max(minOf(x.unit), x.qty - st), '[data-dec]'); return; }
+  const r = e.target.closest('[data-rmc]'); if (r) { delete cart.items[r.dataset.rmc]; if (!Object.keys(cart.items).length) cart.recipes = []; saveCart(); renderCart(); toast(`${cap(r.dataset.rmc)} — удалено из корзины`); }
 };
+$('#cartBody').addEventListener('change', e => {
+  const q = e.target.closest('[data-qin]'); if (q) { setQty(q.dataset.qin, +q.value); return; }
+  const u = e.target.closest('[data-unit]'); if (u) {
+    const n = u.dataset.unit, x = cart.items[n], w = P[n] && P[n].w, to = u.value;
+    if (to === x.unit) return;
+    if (to === 'шт' && w) x.qty = Math.max(1, Math.round(x.qty / w));
+    else if (x.unit === 'шт' && w) x.qty = Math.round(x.qty * w);
+    x.unit = to; saveCart(); renderCart();
+  }
+});
 
 // ---------- Города, сети, цены ----------
 const CITIES = CITIES_RAW.trim().split('\n').map(l => { const [n, la, lo, reg] = l.split('|'); return { n, lat: +la, lng: +lo, reg }; });
@@ -997,14 +1186,15 @@ function renderPrice() {
 }
 $('#priceIn').oninput = renderPrice;
 function renderCartCost() {
-  const rows = Object.entries(cart.items).filter(([, x]) => !x.done);
+  const rows = cartList();
   const el = $('#cartCost');
   if (!rows.length) { el.innerHTML = `<h2 style="font-size:1.1rem">Сумма заказа</h2><p class="muted small" style="margin-top:8px">Когда в корзине появятся продукты, здесь будет их стоимость по средним ценам Росстата.</p>`; return; }
-  const priced = rows.filter(([n, x]) => x.g && P[n] && P[n].pr);
-  const total = priced.reduce((a, [n, x]) => a + P[n].pr * x.g / 1000, 0);
+  const priced = rows.filter(([n, x]) => costOf(n, x) != null);
+  const total = priced.reduce((a, [n, x]) => a + costOf(n, x), 0);
   const miss = rows.length - priced.length;
   el.innerHTML = `<h2 style="font-size:1.1rem">Сумма заказа</h2><div class="big-sum num" style="margin-top:6px">≈ ${fmt(total)} ₽</div>
-    <p class="muted small">По средним ценам Росстата на 19.10.2026 за точный вес для ${priced.length} из ${rows.length} позиций.${miss ? ` Для ${miss} ${plural(miss, 'позиции', 'позиций', 'позиций')} Росстат цену не публикует — её покажет магазин.` : ''} Итог в чеке зависит от сети, фасовки и акций.</p>`;
+    <p class="small" style="margin:4px 0 6px"><b class="num">${rows.length}</b> ${plural(rows.length, 'позиция', 'позиции', 'позиций')}: <span class="num">${unitTotals(rows)}</span></p>
+    <p class="muted small">По средним ценам Росстата на 19.10.2026 за точное количество для ${priced.length} из ${rows.length} позиций.${miss ? ` Для ${miss} ${plural(miss, 'позиции', 'позиций', 'позиций')} Росстат цену не публикует — её покажет магазин.` : ''} Итог в чеке зависит от сети, фасовки и акций.</p>`;
 }
 function selectCity(c, fly = true) {
   city = c; store.set('city', c.n); $('#cityIn').value = c.n; renderCityInfo();
@@ -1122,10 +1312,14 @@ function renderAuthBody() {
     el.innerHTML = `<h2 id="authTitle" style="font-size:1.2rem">Профиль</h2>
       <div style="display:flex;gap:14px;align-items:center">${u.picture ? `<img class="ava" style="width:56px;height:56px" src="${esc(u.picture)}" alt="">` : `<span class="ava ava-l" style="width:56px;height:56px;font-size:1.4rem">${esc((u.name || '?')[0].toUpperCase())}</span>`}
       <div><b>${esc(u.name)}</b><div class="small muted">${esc(u.email || (u.username ? '@' + u.username : ''))}</div>
-      <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><span class="pill ok">${esc(u.provider)}</span>${u.provider === 'Гость' ? '' : SESSION.verified ? '<span class="pill ok">подпись проверена сервером</span>' : '<span class="pill warn">без проверки сервером</span>'}</div></div></div>
-      <p class="muted small">Избранное, дневник калорий, корзина и заказы этого аккаунта хранятся отдельно от других пользователей этого браузера.</p>
+      <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><span class="pill ok">${esc(u.provider)}</span>${SESSION.token ? '<span class="pill ok">подпись проверена сервером</span>' : '<span class="pill warn">без проверки сервером</span>'}${ROLE === 'admin' ? '<span class="pill ok">администратор</span>' : ''}</div></div></div>
+      ${SESSION.token && !SESSION_BAD ? `<div class="filter-row"><a class="btn sm" href="#stats" data-dlg-link>Моя статистика</a>${ROLE === 'admin' ? '<a class="btn ghost sm" href="#admin" data-dlg-link>Статистика и аналитика</a>' : ''}</div>`
+        : `<div class="msg err">${SESSION_BAD ? 'Сессия устарела.' : 'Вход выполнен без проверки сервером.'} Заказы и статистика доступны после повторного входа: нажмите «Выйти» и войдите снова.</div>`}
+      <p class="muted small">Избранное, дневник калорий и корзина этого аккаунта хранятся отдельно от других пользователей этого браузера, заказы — на сервере.</p>
+      <p class="small muted">ID аккаунта: <code class="num" style="user-select:all">${esc(u.id)}</code> — его указывают в ADMIN_IDS, чтобы назначить администратора.</p>
       <button class="btn ghost" type="button" id="logout">Выйти</button>`;
     $('#logout').onclick = () => { try { localStorage.removeItem('vd_session'); } catch {} location.reload(); };
+    $$('[data-dlg-link]', el).forEach(a => a.addEventListener('click', () => $('#authDlg').close()));
     return;
   }
   el.innerHTML = `<h2 id="authTitle" style="font-size:1.2rem">Вход</h2>
@@ -1149,8 +1343,12 @@ function renderAuthBody() {
     t.onerror = () => { $('#tgNote').textContent = 'Виджет Telegram не загрузился. Откройте сайт по его постоянному адресу.'; };
     $('#tgBtn').innerHTML = ''; $('#tgBtn').appendChild(t);
   }
-  $('#guestForm').onsubmit = e => {
+  $('#guestForm').onsubmit = async e => {
     e.preventDefault(); const name = $('#guestName').value.trim(); if (!name) return;
+    const btn = e.target.querySelector('button'); btn.disabled = true; btn.innerHTML = '<span class="spin" aria-hidden="true"></span>Входим…';
+    const res = await verifyOnServer('/auth-guest', { name });
+    if (res && res.user && res.token) return setSession({ user: res.user, token: res.token, verified: true });
+    // Сервер недоступен: гостевой режим только в этом браузере, без заказов и статистики.
     setSession({ user: { id: 'guest-' + Math.abs(hashStr(name + Date.now())), name, provider: 'Гость' }, verified: false });
   };
 }
@@ -1283,8 +1481,8 @@ function showLabel(x) {
   };
   $('#scCart').onclick = () => {
     const g = +$('#scG').value || 0;
-    const it = cart.items[x.name] || (cart.items[x.name] = { g: 0, pcs: 0, done: false, code: x.code });
-    it.g += g; it.done = false; saveCart(); toast('Товар добавлен в корзину'); if (!$('#v-cart').hidden) renderCart();
+    if (!(g > 0)) { toast('Укажи вес больше нуля'); return; }
+    addItem(x.name, g, 'г', x.code ? { code: x.code } : {}); saveCart(); toast('Товар добавлен в корзину'); if (!$('#v-cart').hidden) renderCart();
   };
 }
 
@@ -1298,34 +1496,328 @@ const SERVICES = [
   { id: 'perek', n: 'Перекрёсток', url: 'https://www.perekrestok.ru/', d: 'Доставка из магазинов сети' },
   { id: 'vv', n: 'ВкусВилл', url: 'https://vkusvill.ru/', d: 'Доставка из магазинов сети' }
 ];
-let orders = store.get('orders', []);
+const STATUSES = { new: 'Оформлен', processing: 'Собирается', delivered: 'Доставлен', cancelled: 'Отменён' };
+const legacyOrders = store.get('orders', []); // списки, собранные до появления заказов на сервере: только показываем
 $('#svcList').innerHTML = SERVICES.map((v, i) => `<label><input type="radio" name="svc" value="${v.id}" ${i === 0 ? 'checked' : ''}><span><b>${v.n}</b><span class="small muted">${v.d}</span></span></label>`).join('');
 $('#addr').value = store.get('addr', '');
+
+// Запросы к серверу с подписанной сессией
+let ROLE = null, ROLE_ERR = '', SESSION_BAD = false;
+async function api(path, opts = {}) {
+  if (!SESSION || !SESSION.token) { const e = new Error('Нужно войти в аккаунт'); e.status = 401; throw e; }
+  let r;
+  try { r = await fetch(CONFIG.apiBase + path, { ...opts, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + SESSION.token } }); }
+  catch { const e = new Error('Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.'); e.status = 0; throw e; }
+  let data = null; try { data = await r.json(); } catch {}
+  if (!r.ok) {
+    if (r.status === 401) SESSION_BAD = true;
+    const e = new Error((data && data.error) || (r.status === 404 ? 'Сервер заказов не найден: сайт открыт не через Netlify или функции не развёрнуты.' : `Ошибка сервера (${r.status})`));
+    e.status = r.status; e.data = data; throw e;
+  }
+  return data;
+}
+async function loadMe() {
+  if (!SESSION || !SESSION.token) return;
+  try { const d = await api('/me'); ROLE = d.role; } catch (e) { ROLE = e.status === 401 ? 'user' : 'error'; ROLE_ERR = e.message; }
+  if ($('#authDlg').open) renderAuthBody();
+  if (!$('#v-admin').hidden) loadStats('admin');
+}
+const shortId = id => String(id).slice(-6).toUpperCase();
+const fmtDT = iso => new Date(iso).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+const svcName = id => (SERVICES.find(x => x.id === id) || { n: 'без сервиса' }).n;
+const ORDER_BY_ID = new Map();
+function orderCard(o, admin = false) {
+  ORDER_BY_ID.set(o.id, o);
+  const svc = SERVICES.find(x => x.id === o.service);
+  return `<div class="order"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>№${shortId(o.id)} · ${esc(svcName(o.service))}</b><span class="pill ${o.status === 'cancelled' ? 'warn' : 'ok'}">${esc(STATUSES[o.status] || o.status)}</span></div>
+    <span class="small muted num">${fmtDT(o.createdAt)} · ${o.totalItems} ${plural(o.totalItems, 'позиция', 'позиции', 'позиций')} · ≈ ${fmt(o.totalCost)} ₽ · ${esc(o.when)}</span>
+    <span class="small">${admin ? `<b>${esc(o.userName || o.userId)}</b> · ` : ''}${esc(o.address)}</span>
+    <details><summary class="small">Состав заказа</summary><ul class="small">${o.items.map(i => `<li>${esc(cap(i.name))} — ${fmtQ(i.qty, i.unit)}${i.cost != null ? ` · ${fmt(i.cost)} ₽` : ''}</li>`).join('')}</ul></details>
+    <div class="filter-row"><button class="btn ghost sm" type="button" data-ocopy="${esc(o.id)}">Скопировать список продуктов</button>${admin
+      ? `<label class="small muted" style="display:flex;gap:6px;align-items:center">Статус <select class="field" data-ostatus="${esc(o.id)}" aria-label="Статус заказа №${shortId(o.id)}">${Object.entries(STATUSES).map(([k, v]) => `<option value="${k}" ${k === o.status ? 'selected' : ''}>${v}</option>`).join('')}</select></label>`
+      : `<button class="btn ghost sm" type="button" data-orepeat="${esc(o.id)}">Повторить заказ</button>${svc ? `<a class="btn ghost sm" href="${svc.url}" target="_blank" rel="noopener">Открыть ${esc(svc.n)}</a>` : ''}`}</div></div>`;
+}
+const orderRows = o => o.items.map(i => [i.name, { qty: i.qty, unit: i.unit, code: i.code || undefined }]);
+document.addEventListener('click', async e => {
+  const c = e.target.closest('[data-ocopy]');
+  if (c) { const o = ORDER_BY_ID.get(c.dataset.ocopy); if (o) toast(await copyText(productListText(orderRows(o))) ? 'Список продуктов скопирован' : 'Не удалось скопировать: браузер запретил доступ к буферу обмена'); return; }
+  const r = e.target.closest('[data-orepeat]');
+  if (r) { const o = ORDER_BY_ID.get(r.dataset.orepeat); if (!o) return; o.items.forEach(i => addItem(i.name, i.qty, unitsOf(i.name).includes(i.unit) ? i.unit : unitsOf(i.name)[0], i.code ? { code: i.code } : {})); saveCart(); toast('Продукты из заказа добавлены в корзину'); if (!$('#v-cart').hidden) renderCart(); else location.hash = '#cart'; }
+});
+document.addEventListener('change', async e => {
+  const sel = e.target.closest('[data-ostatus]'); if (!sel) return;
+  const o = ORDER_BY_ID.get(sel.dataset.ostatus); sel.disabled = true;
+  try { await api('/orders?id=' + encodeURIComponent(sel.dataset.ostatus), { method: 'PATCH', body: JSON.stringify({ status: sel.value }) }); toast(`Статус заказа №${shortId(sel.dataset.ostatus)}: ${STATUSES[sel.value]}`); loadStats('admin', { silent: true }); }
+  catch (err) { if (o) sel.value = o.status; toast(err.message); }
+  finally { sel.disabled = false; }
+});
+
+function orderMsg(kind, lines, extra = '') {
+  $('#orderDone').innerHTML = `<div class="msg ${kind}" role="${kind === 'err' ? 'alert' : 'status'}">${lines.length > 1 ? `<ul>${lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : `<span>${esc(lines[0] || '')}</span>`}${extra}</div>`;
+}
+let lastOrder = null;
 $('#orderForm').onsubmit = async e => {
   e.preventDefault();
-  const rows = Object.entries(cart.items).filter(([, x]) => !x.done);
-  if (!rows.length) { toast('Корзина пуста'); return; }
-  const svc = SERVICES.find(v => v.id === (new FormData(e.target).get('svc')));
-  const priced = rows.filter(([n, x]) => x.g && P[n] && P[n].pr);
-  const order = { id: Date.now(), date: new Date().toLocaleString('ru-RU', { dateStyle: 'short', timeStyle: 'short' }), svc: svc.id, addr: $('#addr').value.trim(), when: $('#when').value,
-    items: rows.length, total: Math.round(priced.reduce((a, [n, x]) => a + P[n].pr * x.g / 1000, 0)), text: cartText() };
-  orders.unshift(order); store.set('orders', orders); store.set('addr', order.addr);
-  let copied = false;
-  try { await navigator.clipboard.writeText(`Заказ из «Вкусно дома»\nАдрес: ${order.addr}\nКогда: ${order.when}\n${order.text}`); copied = true; } catch {}
-  $('#orderDone').innerHTML = `<div class="note" style="margin-top:12px;display:grid;gap:8px"><b>Заказ №${String(order.id).slice(-6)} собран для сервиса «${svc.n}»</b>
-    <span>${copied ? 'Список с адресом скопирован в буфер обмена.' : 'Скопируйте список кнопкой «Скопировать список».'} Откройте сервис, вставьте список в поиск и оплатите заказ там.</span>
-    <a class="btn" href="${svc.url}" target="_blank" rel="noopener">Открыть ${svc.n}</a></div>`;
-  renderOrders();
+  const rows = cartList(), address = $('#addr').value.trim(), errs = [];
+  if (!rows.length) errs.push(Object.keys(cart.items).length ? 'Все позиции отмечены как купленные — снимите отметку с нужных продуктов.' : 'Корзина пуста — добавьте продукты.');
+  if (address.length < 5) errs.push('Укажите адрес доставки: город, улицу и дом (не короче 5 символов).');
+  if (address.length > 200) errs.push('Адрес слишком длинный — не больше 200 символов.');
+  rows.forEach(([n, x]) => { if (!(x.qty > 0)) errs.push(`Укажите количество: ${cap(n)}.`); });
+  if (errs.length) { orderMsg('err', errs); if (address.length < 5) $('#addr').focus(); return; }
+  if (!SESSION) { orderMsg('err', ['Чтобы оформить заказ, войдите в аккаунт — заказ сохранится в вашей истории.']); renderAuthBody(); $('#authDlg').showModal(); return; }
+  if (!SESSION.token || SESSION_BAD) { orderMsg('err', ['Вход выполнен без проверки сервером или сессия устарела. Выйдите и войдите снова, чтобы оформить заказ.']); return; }
+  const btn = $('#orderBtn'); btn.disabled = true; btn.innerHTML = '<span class="spin" aria-hidden="true"></span>Оформляем…';
+  try {
+    const body = { address, when: $('#when').value, service: new FormData(e.target).get('svc') || '',
+      items: rows.map(([n, x]) => ({ name: n, qty: x.qty, unit: x.unit, ...(x.code ? { code: x.code } : {}) })) };
+    const { order } = await api('/orders', { method: 'POST', body: JSON.stringify(body) });
+    store.set('addr', address);
+    lastOrder = order; ORDER_BY_ID.set(order.id, order);
+    cart = { items: {}, recipes: [] };
+    saveCart(); renderCart();
+    myOrders = null; statsCache.me = null; statsCache.admin = null;
+    const svc = SERVICES.find(v => v.id === order.service);
+    orderMsg('ok', [`Заказ №${shortId(order.id)} оформлен: ${order.totalItems} ${plural(order.totalItems, 'позиция', 'позиции', 'позиций')}, ≈ ${fmt(order.totalCost)} ₽. Он сохранён в истории и учтён в статистике. Чтобы получить продукты, оплатите их в сервисе доставки — вставьте туда список.`],
+      `<div class="filter-row"><button class="btn sm" type="button" data-ocopy="${esc(order.id)}">Скопировать список продуктов</button>${svc ? `<a class="btn ghost sm" href="${svc.url}" target="_blank" rel="noopener">Открыть ${esc(svc.n)}</a>` : ''}<a class="btn ghost sm" href="#stats">Моя статистика</a></div>`);
+    toast(`Заказ №${shortId(order.id)} оформлен`);
+    renderOrders();
+  } catch (err) {
+    const list = err.data && Array.isArray(err.data.errors) ? err.data.errors : [err.status === 401 ? 'Сессия устарела. Выйдите и войдите снова — корзина сохранится.' : err.message];
+    orderMsg('err', list); toast('Заказ не оформлен');
+  } finally { btn.disabled = false; btn.textContent = 'Оформить заказ'; }
 };
-function renderOrders() {
-  $('#orders').innerHTML = orders.length ? orders.map(o => { const v = SERVICES.find(x => x.id === o.svc) || { n: o.svc, url: '#' };
-    return `<div class="order"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>№${String(o.id).slice(-6)} · ${esc(v.n)}</b><span class="pill ok">передан в сервис</span></div>
-      <span class="small muted">${esc(o.date)} · ${o.items} ${plural(o.items, 'позиция', 'позиции', 'позиций')} · ≈ ${fmt(o.total)} ₽ · ${esc(o.when)}</span><span class="small">${esc(o.addr)}</span>
-      <div class="filter-row"><button class="btn ghost sm" type="button" data-recopy="${o.id}">Скопировать список</button><a class="btn ghost sm" href="${v.url}" target="_blank" rel="noopener">Открыть сервис</a></div></div>`; }).join('')
-    : '<p class="muted small">Заказов пока нет.</p>';
+
+let myOrders = null;
+async function renderOrders() {
+  const el = $('#orders');
+  const legacy = legacyOrders.length ? `<details><summary class="small muted">Списки, собранные раньше в этом браузере (${legacyOrders.length}) — в статистике не учитываются</summary><div style="display:grid;gap:8px;margin-top:8px">${legacyOrders.map(o => `<div class="order"><b class="small">№${String(o.id).slice(-6)} · ${esc(svcName(o.svc))}</b><span class="small muted">${esc(o.date)} · ${o.items} ${plural(o.items, 'позиция', 'позиции', 'позиций')} · ≈ ${fmt(o.total)} ₽</span></div>`).join('')}</div></details>` : '';
+  if (!SESSION) { el.innerHTML = `<p class="muted small">Войдите, чтобы оформлять заказы и видеть их историю.</p>${legacy}`; return; }
+  if (!SESSION.token || SESSION_BAD) { el.innerHTML = `<p class="muted small">История заказов хранится на сервере и доступна после повторного входа в аккаунт.</p>${legacy}`; return; }
+  if (!myOrders) {
+    el.innerHTML = '<p class="muted small" style="display:flex;gap:8px;align-items:center"><span class="spin" aria-hidden="true"></span>Загружаем историю заказов…</p>';
+    try { myOrders = (await api('/orders')).orders; }
+    catch (err) { el.innerHTML = `<div class="msg err">${esc(err.message)}</div><button class="btn ghost sm" type="button" id="ordersRetry" style="margin-top:8px">Повторить</button>${legacy}`; $('#ordersRetry').onclick = renderOrders; return; }
+  }
+  el.innerHTML = (myOrders.length ? myOrders.slice(0, 5).map(o => orderCard(o)).join('') + (myOrders.length > 5 ? `<a class="small" href="#stats">Вся история: ${myOrders.length} ${plural(myOrders.length, 'заказ', 'заказа', 'заказов')} →</a>` : '')
+    : '<p class="muted small">Заказов пока нет. Добавьте продукты в корзину и нажмите «Оформить заказ».</p>') + legacy;
 }
-$('#orders').onclick = async e => { const b = e.target.closest('[data-recopy]'); if (!b) return; const o = orders.find(x => x.id === +b.dataset.recopy); try { await navigator.clipboard.writeText(o.text); toast('Список скопирован'); } catch { toast('Не удалось скопировать автоматически'); } };
+
+// ---------- Статистика: графики (SVG без библиотек) ----------
+const MONTHS = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+const MONTHS_FULL = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
+const ddmm = ymd => ymd.slice(8, 10) + '.' + ymd.slice(5, 7);
+function addDaysYmd(ymd, n) { const d = new Date(ymd + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+function periodLabel(key, group, long = false) {
+  if (group === 'month') { const m = +key.slice(5, 7) - 1; return long ? `${MONTHS_FULL[m]} ${key.slice(0, 4)}` : `${MONTHS[m]} ${key.slice(2, 4)}`; }
+  if (group === 'week') return long ? `неделя ${ddmm(key)}–${ddmm(addDaysYmd(key, 6))}` : ddmm(key);
+  return long ? new Date(key + 'T12:00:00Z').toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'long' }) : ddmm(key);
+}
+function niceMax(v) { if (v <= 0) return 4; const p = Math.pow(10, Math.floor(Math.log10(v))); const m = v / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p; }
+const fmtRub = v => `${fmt(v)} ₽`;
+const fmtAxis = v => v >= 10000 ? `${fmt1(v / 1000)} тыс.` : fmt(v);
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs = {}, parent) { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; }
+function txt(parent, x, y, s, attrs = {}) { const t = el('text', { x, y, ...attrs }, parent); t.textContent = s; return t; }
+function tipShow(tip, host, x, y, html) {
+  tip.innerHTML = html; tip.style.display = 'block';
+  const w = tip.offsetWidth, hw = host.clientWidth;
+  tip.style.left = Math.max(0, Math.min(hw - w, x - w / 2)) + 'px'; tip.style.top = Math.max(0, y - tip.offsetHeight - 10) + 'px';
+}
+// Линия: динамика по дням / неделям / месяцам. Наведение — перекрестие и подсказка, стрелки — с клавиатуры.
+function lineChart(host, series, metric, group) {
+  host.innerHTML = ''; const W = Math.max(280, host.clientWidth), H = 230, m = { l: 48, r: 18, t: 16, b: 30 };
+  const vals = series.map(x => x[metric]), max = niceMax(Math.max(...vals, 0) * 1.05);
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const X = i => m.l + (series.length < 2 ? iw / 2 : i * iw / (series.length - 1)), Y = v => m.t + ih - v / max * ih;
+  const fv = metric === 'cost' ? fmtRub : v => `${fmt(v)} ${plural(v, 'заказ', 'заказа', 'заказов')}`;
+  const svgEl = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', tabindex: 0, 'aria-label': `Динамика: ${metric === 'cost' ? 'сумма заказов' : 'количество заказов'}, ${series.length} периодов. Стрелки влево и вправо — значения.` }, host);
+  for (let k = 0; k <= 4; k++) { const v = max * k / 4, y = Y(v); el('line', { x1: m.l, x2: W - m.r, y1: y, y2: y, stroke: 'var(--grid)', 'stroke-width': 1 }, svgEl); txt(svgEl, m.l - 8, y + 4, metric === 'cost' ? fmtAxis(v) : (Number.isInteger(v) ? fmt(v) : fmt1(v)), { 'text-anchor': 'end', class: 'num' }); }
+  const every = Math.max(1, Math.ceil(series.length / Math.max(2, Math.floor(iw / 64))));
+  series.forEach((x, i) => { if (i % every === 0 || i === series.length - 1 && (series.length - 1) % every > every / 2) txt(svgEl, X(i), H - 8, periodLabel(x.period, group), { 'text-anchor': i === 0 && series.length > 1 ? 'start' : i === series.length - 1 && series.length > 1 ? 'end' : 'middle' }); });
+  const pts = series.map((x, i) => `${X(i)},${Y(x[metric])}`);
+  if (series.length > 1) el('path', { d: `M${X(0)},${Y(0)} L${pts.join(' L')} L${X(series.length - 1)},${Y(0)} Z`, fill: 'var(--paprika)', opacity: .1 }, svgEl);
+  el('path', { d: `M${pts.join(' L')}`, fill: 'none', stroke: 'var(--paprika)', 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svgEl);
+  if (series.length <= 40) series.forEach((x, i) => { if (x[metric] > 0 || series.length <= 12) el('circle', { cx: X(i), cy: Y(x[metric]), r: 4, fill: 'var(--paprika)', stroke: 'var(--surface)', 'stroke-width': 2 }, svgEl); });
+  const li = series.length - 1; const lx = X(li), ly = Y(series[li][metric]);
+  txt(svgEl, lx, ly - 10, metric === 'cost' ? fmtRub(series[li][metric]) : fmt(series[li][metric]), { 'text-anchor': series.length > 1 ? 'end' : 'middle', class: 'v num' });
+  const cross = el('line', { y1: m.t, y2: m.t + ih, stroke: 'var(--muted)', 'stroke-width': 1, opacity: 0 }, svgEl);
+  const dot = el('circle', { r: 5, fill: 'var(--paprika)', stroke: 'var(--surface)', 'stroke-width': 2, opacity: 0 }, svgEl);
+  const tip = document.createElement('div'); tip.className = 'viz-tip'; host.appendChild(tip);
+  let cur = li;
+  const show = i => { cur = i; const x = series[i], cx = X(i), cy = Y(x[metric]); cross.setAttribute('x1', cx); cross.setAttribute('x2', cx); cross.setAttribute('opacity', .5); dot.setAttribute('cx', cx); dot.setAttribute('cy', cy); dot.setAttribute('opacity', 1);
+    const sc = host.clientWidth / W; tipShow(tip, host, cx * sc, cy * sc, `<b class="num">${esc(fv(x[metric]))}</b><span class="k"></span>${esc(periodLabel(x.period, group, true))}${metric === 'cost' ? ` · ${fmt(x.orders)} ${plural(x.orders, 'заказ', 'заказа', 'заказов')}` : ` · ${fmtRub(x.cost)}`}`); };
+  const hide = () => { tip.style.display = 'none'; cross.setAttribute('opacity', 0); dot.setAttribute('opacity', 0); };
+  const hit = el('rect', { x: m.l - 10, y: 0, width: iw + 20, height: H, class: 'hit' }, svgEl);
+  hit.addEventListener('pointermove', e => { const r = svgEl.getBoundingClientRect(); const px = (e.clientX - r.left) * W / r.width; show(Math.max(0, Math.min(li, Math.round(series.length < 2 ? 0 : (px - m.l) / iw * li)))); });
+  hit.addEventListener('pointerleave', hide);
+  svgEl.addEventListener('focus', () => show(cur)); svgEl.addEventListener('blur', hide);
+  svgEl.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { show(Math.min(li, cur + 1)); e.preventDefault(); } if (e.key === 'ArrowLeft') { show(Math.max(0, cur - 1)); e.preventDefault(); } });
+}
+// Горизонтальные столбцы: топ продуктов по числу заказов, значение у конца столбца.
+function barChart(host, rows) {
+  host.innerHTML = ''; const W = Math.max(280, host.clientWidth), rowH = 32, bh = 18, lw = Math.min(150, Math.round(W * .38)), vr = 64;
+  const H = rows.length * rowH + 6, max = Math.max(...rows.map(r => r.orders), 1), iw = W - lw - vr;
+  const svgEl = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Популярные продукты по числу заказов: ' + rows.map(r => `${r.name} — ${r.orders}`).join(', ') }, host);
+  el('line', { x1: lw, x2: lw, y1: 0, y2: H, stroke: 'var(--grid)', 'stroke-width': 1 }, svgEl);
+  const tip = document.createElement('div'); tip.className = 'viz-tip'; host.appendChild(tip);
+  rows.forEach((r, i) => {
+    const g = el('g', { tabindex: 0, role: 'listitem', 'aria-label': `${r.name}: ${r.orders} ${plural(r.orders, 'заказ', 'заказа', 'заказов')}` }, svgEl);
+    const y = i * rowH + (rowH - bh) / 2 + 3, w = Math.max(2, r.orders / max * iw), rr = Math.min(4, w);
+    const name = cap(r.name); const t = txt(g, lw - 8, y + bh / 2 + 4, name.length > 22 ? name.slice(0, 21) + '…' : name, { 'text-anchor': 'end', class: 'nm' });
+    el('path', { class: 'bar', d: `M${lw},${y} h${w - rr} a${rr},${rr} 0 0 1 ${rr},${rr} v${bh - 2 * rr} a${rr},${rr} 0 0 1 -${rr},${rr} h-${w - rr} Z` }, g);
+    txt(g, lw + w + 6, y + bh / 2 + 4, fmt(r.orders), { class: 'v num' });
+    el('rect', { x: 0, y: i * rowH, width: W, height: rowH, class: 'hit' }, g);
+    const sc = () => host.clientWidth / W;
+    const on = () => { g.classList.add('on'); tipShow(tip, host, (lw + w / 2) * sc(), y * sc(), `<b class="num">${fmt(r.orders)} ${plural(r.orders, 'заказ', 'заказа', 'заказов')}</b>${esc(cap(r.name))}<br><span class="muted">${esc(qtyText(r.qty))}${r.cost ? ' · ' + fmtRub(r.cost) : ''}</span>`); };
+    const off = () => { g.classList.remove('on'); tip.style.display = 'none'; };
+    g.addEventListener('pointerenter', on); g.addEventListener('pointerleave', off); g.addEventListener('focus', on); g.addEventListener('blur', off);
+    t.appendChild(Object.assign(document.createElementNS(NS, 'title'), { textContent: cap(r.name) }));
+  });
+  svgEl.setAttribute('role', 'list');
+}
+const CAT_COLORS = ['--s1', '--s2', '--s3', '--s4', '--s5', '--s6', '--s7'];
+const catColor = new Map(); // цвет закреплён за категорией, а не за её местом в рейтинге
+function colorFor(cat) { if (!catColor.has(cat)) catColor.set(cat, CAT_COLORS[catColor.size % CAT_COLORS.length]); return `var(${catColor.get(cat)})`; }
+// Кольцевая диаграмма долей категорий: до 6 категорий, остальные — «Другое». Подписи и значения — в легенде.
+function donutChart(host, cats) {
+  host.innerHTML = '';
+  const sorted = [...cats].sort((a, b) => b.positions - a.positions);
+  const top = sorted.slice(0, sorted.length > 7 ? 6 : 7), rest = sorted.slice(top.length);
+  const parts = top.map(c => ({ ...c, color: colorFor(c.category) }));
+  if (rest.length) parts.push({ category: 'Другое', positions: rest.reduce((a, c) => a + c.positions, 0), cost: rest.reduce((a, c) => a + c.cost, 0), color: 'var(--s-other)', other: rest.map(c => c.category) });
+  const total = parts.reduce((a, c) => a + c.positions, 0) || 1;
+  const wrap = document.createElement('div'); wrap.className = 'donut-wrap'; host.appendChild(wrap);
+  const S = 200, R = 92, r = 58, cx = S / 2, cy = S / 2;
+  const svgEl = el('svg', { viewBox: `0 0 ${S} ${S}`, role: 'img', 'aria-label': 'Доли категорий: ' + parts.map(p => `${p.category} ${Math.round(p.positions / total * 100)}%`).join(', ') }, wrap);
+  const tip = document.createElement('div'); tip.className = 'viz-tip'; host.appendChild(tip);
+  let a0 = -Math.PI / 2;
+  const pt = (a, rad) => `${cx + rad * Math.cos(a)},${cy + rad * Math.sin(a)}`;
+  parts.forEach(p => {
+    const a1 = a0 + p.positions / total * Math.PI * 2, large = a1 - a0 > Math.PI ? 1 : 0;
+    const d = parts.length === 1 ? `M${cx - R},${cy} a${R},${R} 0 1 0 ${2 * R},0 a${R},${R} 0 1 0 -${2 * R},0 M${cx - r},${cy} a${r},${r} 0 1 1 ${2 * r},0 a${r},${r} 0 1 1 -${2 * r},0`
+      : `M${pt(a0, R)} A${R},${R} 0 ${large} 1 ${pt(a1, R)} L${pt(a1, r)} A${r},${r} 0 ${large} 0 ${pt(a0, r)} Z`;
+    const path = el('path', { d, fill: p.color, stroke: 'var(--surface)', 'stroke-width': 2, 'fill-rule': 'evenodd', tabindex: 0, 'aria-label': `${p.category}: ${p.positions}` }, svgEl);
+    const mid = (a0 + a1) / 2;
+    const on = () => { path.setAttribute('opacity', .85); const sc = wrap.querySelector('svg').clientWidth / S; tipShow(tip, host, (cx + (R + r) / 2 * Math.cos(mid)) * sc, (cy + (R + r) / 2 * Math.sin(mid)) * sc, `<b class="num">${Math.round(p.positions / total * 100)}% · ${fmt(p.positions)} ${plural(p.positions, 'позиция', 'позиции', 'позиций')}</b>${esc(p.category)}${p.cost ? ' · ' + fmtRub(p.cost) : ''}${p.other ? `<br><span class="muted">${esc(p.other.join(', '))}</span>` : ''}`); };
+    const off = () => { path.setAttribute('opacity', 1); tip.style.display = 'none'; };
+    path.addEventListener('pointerenter', on); path.addEventListener('pointerleave', off); path.addEventListener('focus', on); path.addEventListener('blur', off);
+    a0 = a1;
+  });
+  txt(svgEl, cx, cy - 2, fmt(total), { 'text-anchor': 'middle', class: 'v num', style: 'font-size:22px' });
+  txt(svgEl, cx, cy + 16, plural(total, 'позиция', 'позиции', 'позиций'), { 'text-anchor': 'middle' });
+  const ul = document.createElement('ul'); ul.className = 'legend'; wrap.appendChild(ul);
+  parts.forEach(p => { const li = document.createElement('li'); li.innerHTML = `<span class="sw" style="background:${p.color}"></span><span></span><span class="num">${Math.round(p.positions / total * 100)}% · ${fmt(p.positions)}</span>`; li.children[1].textContent = p.category; ul.appendChild(li); });
+}
+const qtyText = q => Object.entries(q || {}).map(([u, v]) => fmtQ(v, u)).join(' + ');
+
+// ---------- Статистика: данные и фильтры ----------
+const PRESETS = [['7', '7 дней'], ['30', '30 дней'], ['90', '90 дней'], ['365', 'Год'], ['all', 'Всё время'], ['custom', 'Период…']];
+const todayYmd = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Moscow', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+const statState = { me: { preset: '30', from: '', to: '', group: 'day', metric: 'orders' }, admin: { preset: '30', from: '', to: '', group: 'day', metric: 'orders' } };
+const statsCache = { me: null, admin: null };
+const autoGroup = p => p === '7' || p === '30' ? 'day' : p === '90' ? 'week' : 'month';
+function periodQuery(st) {
+  const to = todayYmd();
+  if (st.preset === 'custom') return { from: st.from || '', to: st.to || to };
+  if (st.preset === 'all') return { from: '', to };
+  return { from: addDaysYmd(to, -(+st.preset - 1)), to };
+}
+function renderFilter(scope) {
+  const st = statState[scope], f = $('#f-' + scope);
+  f.innerHTML = `<div class="chips" role="group" aria-label="Период">${PRESETS.map(([k, t]) => `<button class="chip" type="button" data-preset="${k}" aria-pressed="${st.preset === k}">${t}</button>`).join('')}</div>
+    ${st.preset === 'custom' ? `<div class="dates"><label class="small muted" for="${scope}-from">с</label><input class="field" type="date" id="${scope}-from" value="${st.from}" max="${todayYmd()}"><label class="small muted" for="${scope}-to">по</label><input class="field" type="date" id="${scope}-to" value="${st.to || todayYmd()}" max="${todayYmd()}"></div>` : ''}
+    <div class="seg" role="group" aria-label="Группировка">${[['day', 'По дням'], ['week', 'По неделям'], ['month', 'По месяцам']].map(([k, t]) => `<button type="button" data-group="${k}" aria-pressed="${st.group === k}">${t}</button>`).join('')}</div>`;
+  f.onclick = e => {
+    const p = e.target.closest('[data-preset]'); if (p) { st.preset = p.dataset.preset; if (st.preset !== 'custom') st.group = autoGroup(st.preset); else if (!st.from) { st.from = addDaysYmd(todayYmd(), -13); st.to = todayYmd(); } renderFilter(scope); loadStats(scope); return; }
+    const g = e.target.closest('[data-group]'); if (g) { st.group = g.dataset.group; renderFilter(scope); loadStats(scope); }
+  };
+  f.onchange = e => {
+    if (e.target.type !== 'date') return;
+    const a = $('#' + scope + '-from').value, b = $('#' + scope + '-to').value;
+    if (a && b && a > b) { toast('Начало периода позже конца — поменяйте даты'); return; }
+    st.from = a; st.to = b; loadStats(scope);
+  };
+}
+const loginNeeded = scope => `<div class="panel empty"><b>${scope === 'admin' ? 'Раздел для администратора' : 'Статистика доступна после входа'}</b>${SESSION && (!SESSION.token || SESSION_BAD) ? 'Вход выполнен без проверки сервером или сессия устарела. Откройте профиль, нажмите «Выйти» и войдите снова.' : 'Войдите через Google, Telegram или как гость — статистика считается по вашим заказам.'}<div style="margin-top:14px"><button class="btn sm" type="button" data-open-login>Войти</button></div></div>`;
+document.addEventListener('click', e => { if (e.target.closest('[data-open-login]')) { renderAuthBody(); $('#authDlg').showModal(); } });
+const loadSeq = { me: 0, admin: 0 };
+async function loadStats(scope, { silent = false } = {}) {
+  const body = $('#b-' + scope);
+  if (!$('#f-' + scope).innerHTML) renderFilter(scope);
+  if (!SESSION || !SESSION.token || SESSION_BAD) { $('#f-' + scope).hidden = true; body.innerHTML = loginNeeded(scope); return; }
+  if (scope === 'admin' && ROLE !== 'admin') {
+    $('#f-admin').hidden = true;
+    body.innerHTML = ROLE === null ? '<div class="panel empty"><span class="spin" aria-hidden="true"></span> Проверяем права доступа…</div>'
+      : ROLE === 'error' ? `<div class="panel empty"><b>Не удалось проверить права доступа</b>${esc(ROLE_ERR)}<div style="margin-top:14px"><button class="btn sm" type="button" data-reme>Повторить</button></div></div>`
+      : '<div class="panel empty"><b>Доступ только для администратора</b>Общая статистика по всем пользователям открыта только администраторам. Ваша личная статистика — в разделе «Моя статистика».<div style="margin-top:14px"><a class="btn sm" href="#stats">Моя статистика</a></div></div>';
+    return;
+  }
+  $('#f-' + scope).hidden = false;
+  const seq = ++loadSeq[scope];
+  if (!statsCache[scope]) body.innerHTML = '<div class="panel empty" style="display:flex;gap:10px;justify-content:center;align-items:center"><span class="spin" aria-hidden="true"></span>Считаем статистику…</div>';
+  body.classList.add('loading');
+  const st = statState[scope], q = periodQuery(st);
+  const qs = new URLSearchParams({ scope, from: q.from, to: q.to, group: st.group }).toString();
+  try {
+    const [stats, ord] = await Promise.all([api('/stats?' + qs), api(scope === 'admin' ? '/orders?all=1' : '/orders')]);
+    if (seq !== loadSeq[scope]) return;
+    statsCache[scope] = { stats, orders: ord.orders, q };
+    if (scope === 'me') myOrders = ord.orders;
+    drawStats(scope);
+    if (scope === 'admin') $('#adminUpd').textContent = 'Обновлено в ' + new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  } catch (err) {
+    if (seq !== loadSeq[scope]) return;
+    if (silent && statsCache[scope]) { if (scope === 'admin') $('#adminUpd').textContent = 'Не удалось обновить: ' + err.message; return; }
+    if (err.status === 401) { body.innerHTML = loginNeeded(scope); return; }
+    body.innerHTML = `<div class="panel empty"><b>Не удалось загрузить статистику</b>${esc(err.message)}<div style="margin-top:14px"><button class="btn sm" type="button" data-retry="${scope}">Повторить</button></div></div>`;
+  } finally { if (seq === loadSeq[scope]) body.classList.remove('loading'); }
+}
+document.addEventListener('click', e => { const r = e.target.closest('[data-retry]'); if (r) loadStats(r.dataset.retry); if (e.target.closest('[data-reme]')) { ROLE = null; loadStats('admin'); loadMe(); } });
+$('#adminRefresh').onclick = () => loadStats('admin');
+const kpi = (l, v, d = '') => `<div class="kpi"><span class="l">${l}</span><span class="v">${v}</span>${d ? `<span class="d">${d}</span>` : ''}</div>`;
+function drawStats(scope) {
+  const c = statsCache[scope]; if (!c) return;
+  const { stats, orders, q } = c, t = stats.totals, body = $('#b-' + scope), st = statState[scope], admin = scope === 'admin';
+  const inPeriod = orders.filter(o => { const d = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Moscow', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(o.createdAt)); return (!q.from || d >= q.from) && d <= q.to; });
+  if (!admin && !orders.length) {
+    body.innerHTML = `<div class="panel empty"><b>Заказов пока нет</b>Оформите первый заказ в корзине — здесь появятся карточки, графики и история.<div style="margin-top:14px"><a class="btn sm" href="#cart">Перейти в корзину</a></div></div>`; return;
+  }
+  const avg = t.ordersPeriod ? t.costPeriod / t.ordersPeriod : 0;
+  const periodName = st.preset === 'all' ? 'за всё время' : st.preset === 'custom' ? `${q.from ? ddmm(q.from) : '…'}–${ddmm(q.to)}` : `за ${PRESETS.find(p => p[0] === st.preset)[1].toLowerCase()}`;
+  const cards = admin
+    ? kpi('Пользователей', fmt(t.users), `${fmt(t.buyers)} ${plural(t.buyers, 'сделал', 'сделали', 'сделали')} заказ`) + kpi('Заказов всего', fmt(t.ordersAll), `${fmtRub(t.costAll)} за всё время`) + kpi('Заказов ' + periodName, fmt(t.ordersPeriod), t.cancelledPeriod ? `и ${t.cancelledPeriod} ${plural(t.cancelledPeriod, 'отменён', 'отменено', 'отменено')}` : 'без отменённых') + kpi('Сумма ' + periodName, fmtRub(t.costPeriod), `средний чек ${fmtRub(avg)}`)
+    : kpi('Заказов ' + periodName, fmt(t.ordersPeriod), `всего ${fmt(t.ordersAll)}`) + kpi('Потрачено ' + periodName, fmtRub(t.costPeriod), `всего ${fmtRub(t.costAll)} · по ценам Росстата`) + kpi('Куплено товаров', fmt(t.positionsPeriod), `${fmt(t.productsPeriod)} ${plural(t.productsPeriod, 'разный продукт', 'разных продукта', 'разных продуктов')}`) + kpi('Средний чек', fmtRub(avg), periodName);
+  const ratingRows = stats.rating;
+  const emptyP = msg => `<div class="empty" style="padding:24px 8px"><b>Нет данных</b>${msg}</div>`;
+  body.innerHTML = `<div class="kpis">${cards}</div>
+    <div class="charts viz">
+      <div class="panel wide"><div class="chart-head"><h2>Динамика ${st.group === 'day' ? 'по дням' : st.group === 'week' ? 'по неделям' : 'по месяцам'}</h2>
+        <div class="seg" role="group" aria-label="Показатель"><button type="button" data-metric="orders" aria-pressed="${st.metric === 'orders'}">Заказы</button><button type="button" data-metric="cost" aria-pressed="${st.metric === 'cost'}">Сумма, ₽</button></div></div>
+        <div class="chart" id="c-line-${scope}"></div>
+        <details class="tbl-view"><summary>Показать таблицей</summary><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Период</th><th class="n">Заказов</th><th class="n">Сумма</th></tr></thead><tbody>${stats.series.filter(x => x.orders).map(x => `<tr><td>${esc(periodLabel(x.period, st.group, true))}</td><td class="n">${fmt(x.orders)}</td><td class="n">${fmtRub(x.cost)}</td></tr>`).join('') || '<tr><td colspan="3" class="muted">Заказов нет</td></tr>'}</tbody></table></div></details></div>
+      <div class="panel"><div class="chart-head"><h2>${admin ? 'Популярные продукты' : 'Чаще всего заказываю'}</h2><span class="small muted">топ-10 по числу заказов</span></div><div class="chart" id="c-bar-${scope}">${stats.topProducts.length ? '' : emptyP('За выбранный период заказов нет.')}</div></div>
+      <div class="panel"><div class="chart-head"><h2>Категории продуктов</h2><span class="small muted">доля позиций в заказах</span></div><div class="chart" id="c-donut-${scope}">${stats.categories.length ? '' : emptyP('За выбранный период заказов нет.')}</div></div>
+    </div>
+    <div class="panel"><div class="chart-head"><h2>${admin ? 'Рейтинг продуктов' : 'Мои продукты'}</h2><span class="small muted">${ratingRows.length} ${plural(ratingRows.length, 'продукт', 'продукта', 'продуктов')} ${periodName}</span></div>
+      ${ratingRows.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th class="n">#</th><th>Продукт</th><th>Категория</th><th class="n">Заказов</th><th class="n">Количество</th><th class="n">Сумма</th></tr></thead><tbody>${ratingRows.slice(0, st.showAll ? 1000 : 15).map((r, i) => `<tr><td class="n">${i + 1}</td><td>${esc(cap(r.name))}</td><td class="muted">${esc(r.category)}</td><td class="n">${fmt(r.orders)}</td><td class="n">${esc(qtyText(r.qty))}</td><td class="n">${r.cost ? fmtRub(r.cost) : '—'}</td></tr>`).join('')}</tbody></table></div>${ratingRows.length > 15 && !st.showAll ? `<button class="btn ghost sm" type="button" data-showall="${scope}" style="margin-top:10px">Показать все ${ratingRows.length}</button>` : ''}` : emptyP('За выбранный период заказов нет.')}</div>
+    <div class="panel"><div class="chart-head"><h2>${admin ? 'Заказы пользователей' : 'История заказов'}</h2><span class="small muted">${inPeriod.length} ${periodName}</span></div>
+      <div class="st-orders">${inPeriod.length ? inPeriod.slice(0, st.ordersLimit || 20).map(o => orderCard(o, admin)).join('') : emptyP('За выбранный период заказов нет — выберите другой период.')}</div>
+      ${inPeriod.length > (st.ordersLimit || 20) ? `<button class="btn ghost sm" type="button" data-moreorders="${scope}" style="margin-top:10px">Показать ещё</button>` : ''}</div>`;
+  lineChart($('#c-line-' + scope), stats.series, st.metric, st.group);
+  if (stats.topProducts.length) barChart($('#c-bar-' + scope), stats.topProducts);
+  if (stats.categories.length) donutChart($('#c-donut-' + scope), stats.categories);
+  body.onclick = e => {
+    const m = e.target.closest('[data-metric]'); if (m) { st.metric = m.dataset.metric; drawStats(scope); return; }
+    if (e.target.closest('[data-showall]')) { st.showAll = true; drawStats(scope); return; }
+    if (e.target.closest('[data-moreorders]')) { st.ordersLimit = (st.ordersLimit || 20) + 20; drawStats(scope); }
+  };
+}
+let resizeT;
+window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { ['me', 'admin'].forEach(sc => { if (!$('#v-' + (sc === 'me' ? 'stats' : 'admin')).hidden && statsCache[sc]) drawStats(sc); }); }, 200); });
+// Автообновление общей статистики: каждые 30 секунд, пока раздел открыт и вкладка видна
+setInterval(() => { if (!$('#v-admin').hidden && document.visibilityState === 'visible' && ROLE === 'admin') loadStats('admin', { silent: true }); }, 30000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !$('#v-admin').hidden && ROLE === 'admin') loadStats('admin', { silent: true }); });
 
 // ---------- Запуск ----------
-renderCatalog(); saveCart(); route();
+renderCatalog(); saveCart(); route(); loadMe();
 </script>

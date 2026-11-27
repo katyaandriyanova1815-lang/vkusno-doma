@@ -88,6 +88,14 @@ if dups: print('Дубликаты:', dups); sys.exit(1)
 print('Рецептов:', len(recipes), {CATS[c]: sum(r['c'] == c for r in recipes) for c in CATS})
 
 data = dict(products=products, pantry=pantry, cats=CATS, methods=METHODS, recipes=recipes)
+
+# Каталог для сервера: группа, вес штуки и цена Росстата. Сервер считает стоимость заказа только по нему.
+LIQUID = ['вода', 'молоко', 'кефир', 'сливки', 'масло подсолнечное', 'оливковое масло', 'соевый соус']
+catalog = {'products': {n: {'g': x['g'], 'w': x['w'], 'pr': x['pr']} for n, x in products.items() if x['g'] != 'Вода'},
+           'liquids': LIQUID}
+(ROOT / 'netlify' / 'lib' / 'catalog.mjs').write_text(
+    '// Генерируется build.py из src/products.js — не редактировать вручную.\nexport default '
+    + json.dumps(catalog, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
 data_js = 'const DATA=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';'
 (ROOT / 'data.js').write_text(data_js, encoding='utf-8')
 
