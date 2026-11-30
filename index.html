@@ -1,3 +1,11 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5eee3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191510" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
 <title>Вкусно дома</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Рецепты с точным составом и калорийностью, подбор блюд по продуктам, дневник калорий, список покупок и карта магазинов">
@@ -36,7 +44,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.15;margin:0;te
 h1{font-size:clamp(1.6rem,4.5vw,2.6rem)} h2{font-size:clamp(1.25rem,3vw,1.6rem)} h3{font-size:1rem}
 p{margin:0}
 a{color:var(--paprika)}
-button,input,select{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--paprika);outline-offset:2px;border-radius:6px}
 .num{font-variant-numeric:tabular-nums}
 .wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -429,8 +437,64 @@ details.tbl-view summary{cursor:pointer;font-size:.85rem;font-weight:700;color:v
 .st-orders{display:grid;gap:10px}
 @media (max-width:900px){.charts{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:480px){.donut-wrap{grid-template-columns:minmax(0,1fr)}.donut-wrap svg{max-width:220px;margin:0 auto}.kpi .v{font-size:1.4rem}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Свои рецепты */
+.hero-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.new-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+.form-grid{display:grid;gap:16px}
+.form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+textarea.field{min-height:120px;resize:vertical;line-height:1.5;padding:12px 14px}
+.hint{font-size:.82rem;color:var(--muted);margin-top:4px}
+.check-chips{display:flex;flex-wrap:wrap;gap:8px}
+.check-chips label{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:999px;padding:7px 12px;font-weight:700;font-size:.88rem;cursor:pointer;background:var(--surface)}
+.check-chips input{accent-color:var(--paprika);width:16px;height:16px}
+.check-chips label:has(input:checked){border-color:var(--paprika);background:var(--paprika-soft)}
+.ai-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.ai-list li{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px 10px;align-items:center;background:var(--surface-2);border-radius:var(--r-sm);padding:8px 10px}
+.ai-list .src-line{grid-column:1/-1;font-size:.78rem;color:var(--muted)}
+.ai-list .nm{font-weight:700;min-width:0}
+.ai-list .nm small{display:block;font-weight:500;font-size:.78rem;color:var(--muted)}
+.ai-list input{width:84px;min-height:38px;padding:6px 8px;text-align:right}
+.ai-list .kc{min-width:72px;text-align:right;font-variant-numeric:tabular-nums;font-size:.88rem}
+.src{display:inline-block;border-radius:999px;padding:1px 8px;font-size:.72rem;font-weight:800;margin-left:4px;vertical-align:1px}
+.src.catalog{background:var(--herb-soft);color:var(--herb)}
+.src.ai{background:#e3e4fb;color:#3b3f99}
+.src.pantry{background:var(--surface);color:var(--muted)}
+.src.none{background:var(--paprika-soft);color:var(--ink)}
+:root[data-theme="dark"] .src.ai{background:#2b2d55;color:#c9cbff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .src.ai{background:#2b2d55;color:#c9cbff}}
+.engine{display:flex;gap:8px;align-items:flex-start;font-size:.85rem;border-radius:var(--r-sm);padding:9px 12px;margin-top:12px}
+.engine.ai{background:#e3e4fb;color:#24275e}
+.engine.rules{background:var(--surface-2);color:var(--ink)}
+:root[data-theme="dark"] .engine.ai{background:#2b2d55;color:#e5e6ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .engine.ai{background:#2b2d55;color:#e5e6ff}}
+.nut-inline{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-top:12px;padding:10px 12px;border-radius:var(--r-sm);background:var(--herb-soft)}
+.nut-inline b{font-size:1.15rem}
+.nut-big{font-size:2.2rem;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.nut-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.nut-grid div{background:var(--surface-2);border-radius:var(--r-sm);padding:8px 10px;font-size:.8rem;color:var(--muted)}
+.nut-grid b{display:block;font-size:1.05rem;color:var(--ink)}
+.user-badge{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+@media (max-width:860px){.new-layout{grid-template-columns:minmax(0,1fr)}.new-layout .sticky-side{position:static}}
+@media (max-width:560px){.form-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ai-list li{grid-template-columns:minmax(0,1fr) auto auto}.ai-list .kc{grid-column:1/2;text-align:left;grid-row:3}}
+/* Мобильная версия: крупнее подписи и кнопки, поля без автоувеличения на iPhone */
+@media (max-width:760px){
+  .tabbar a{font-size:.75rem;min-height:52px;justify-content:center}
+  .tabbar svg{width:24px;height:24px}
+  input,select,textarea,.field,.filter-row select,.st-filter .dates .field,.order select.field{font-size:16px}
+  .card-cat{font-size:.78rem}
+  .r-head{grid-template-columns:minmax(0,1fr);gap:14px}
+  .r-head .r-emo{width:72px;height:72px;border-radius:18px;font-size:2.4rem}
+  .src{font-size:.75rem}
+  .r-actions .btn{flex:1 1 auto;justify-content:center}
+  .btn.sm{min-height:40px}
+  .chip{min-height:38px}
+  .icon-btn{width:40px;height:40px}
+}
+@media (max-width:380px){.r-actions .btn{flex:1 1 100%}}
 </style>
 
+</head>
+<body>
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#recipes" aria-label="Вкусно дома — на главную">
@@ -456,6 +520,7 @@ details.tbl-view summary{cursor:pointer;font-size:.85rem;font-weight:700;color:v
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input class="field" id="q" type="search" placeholder="Борщ, сырники, курица в духовке…" autocomplete="off" aria-label="Поиск рецептов">
         </div>
+        <div class="hero-actions"><a class="btn" href="#new-recipe"><span aria-hidden="true" style="font-size:1.2em;line-height:1">+</span>Добавить свой рецепт</a></div>
       </div>
       <div class="stats" id="stats"></div>
     </div>
@@ -472,6 +537,7 @@ details.tbl-view summary{cursor:pointer;font-size:.85rem;font-weight:700;color:v
           <option value="default">По порядку</option><option value="time">Сначала быстрые</option><option value="kcal">Сначала лёгкие</option><option value="name">По алфавиту</option>
         </select>
         <button class="chip" id="favOnly" type="button" aria-pressed="false">♥ Избранное</button>
+        <button class="chip" id="mineOnly" type="button" aria-pressed="false">Мои рецепты</button>
       </div>
     </div>
     <div class="result-line" id="resultLine" aria-live="polite"></div>
@@ -489,6 +555,14 @@ details.tbl-view summary{cursor:pointer;font-size:.85rem;font-weight:700;color:v
 
   <!-- Рецепт -->
   <section class="view" id="v-recipe" hidden></section>
+
+  <!-- Новый рецепт -->
+  <section class="view" id="v-new" hidden aria-labelledby="h-new">
+    <a class="back" href="#recipes" id="newBack">Назад</a>
+    <div class="view-head"><div><div class="eyebrow">Свой рецепт</div><h1 id="h-new">Новый рецепт</h1>
+      <p>Впишите ингредиенты как обычно: «2 яйца», «стакан молока», «соль по вкусу». ИИ-агент сопоставит их со справочником, переведёт меры в граммы, а калорийность сервер посчитает по формуле МУ 4287-86.</p></div></div>
+    <div id="newBody"></div>
+  </section>
 
   <!-- Подбор -->
   <section class="view" id="v-pick" hidden aria-labelledby="h-pick">
@@ -814,6 +888,7 @@ const PANTRY = new Set(DATA.pantry);
 const STAPLES = new Set(['масло подсолнечное','оливковое масло','сахар','мука','вода','сода','сливочное масло']);
 const LIQUID = new Set(['вода','молоко','кефир','сливки','масло подсолнечное','оливковое масло','соевый соус']);
 const byId = new Map(R.map(r => [r.id, r]));
+const ridOf = s => /^\d+$/.test(String(s)) ? +s : String(s);   // встроенные рецепты — числа, рецепты пользователей — «u…»
 const isFood = n => P[n] && P[n].g !== 'Вода';
 
 // Энергия по формуле МУ 4287-86: Х = 4·(Б − Б1) + 9·(Ж − Ж1) + 4·(У − У1) (+ 3 ккал/г органических кислот, ТР ТС 022/2011).
@@ -822,12 +897,17 @@ const LOSS = { p: 0.06, f: 0.12, c: 0.09 };
 const energy = (p, f, c, oa = 0) => 4 * p + 9 * f + 4 * c + 3 * oa;
 function nutrition(r) {
   let p = 0, f = 0, c = 0, oa = 0, w = 0;
-  for (const [n, g] of r.i) { if (!g || !P[n]) continue; const x = P[n]; p += x.p * g / 100; f += x.f * g / 100; c += x.c * g / 100; oa += (x.oa || 0) * g / 100; w += g; }
+  for (const [n, g, , own] of r.i) { const x = P[n] || own; if (!g || !x) continue; p += x.p * g / 100; f += x.f * g / 100; c += x.c * g / 100; oa += (x.oa || 0) * g / 100; w += g; }
   const heat = r.m.some(m => m !== 'без нагрева');
   const raw = { p, f, c, k: energy(p, f, c, oa) };
   if (heat) { p *= 1 - LOSS.p; f *= 1 - LOSS.f; c *= 1 - LOSS.c; }
   const k = energy(p, f, c, oa);
   return { k, p, f, c, w, raw, heat, per100: w ? k * 100 / w : 0, serving: k / r.s, servW: w / r.s };
+}
+function renderCounts() {
+  $('#fCount').textContent = R.length + ' ' + plural(R.length, 'рецепт', 'рецепта', 'рецептов');
+  $('#stats').innerHTML = [[R.length, 'рецептов'], [Object.keys(CATS).length, 'категорий'], [Object.keys(P).length, 'продуктов в справочнике']].map(([n, t]) => `<div class="stat"><b class="num">${n}</b><span>${t}</span></div>`).join('');
+  $('#catChips').innerHTML = `<button class="chip" type="button" data-cat="">Все</button>` + Object.entries(CATS).map(([k, v]) => `<button class="chip" type="button" data-cat="${k}">${v} <span class="muted num">${R.filter(r => r.c === k).length}</span></button>`).join('');
 }
 const prodK = x => energy(x.p, x.f, x.c, x.oa || 0);
 R.forEach(r => { r.nut = nutrition(r); r.emo = emojiFor(r); r.key = norm(r.n + ' ' + r.d + ' ' + r.i.map(x => x[0]).join(' ')); });
@@ -864,14 +944,16 @@ let lastListHash = 'recipes';
 function route() {
   const h = (location.hash || '#recipes').slice(1);
   let view = h, rid = null;
-  const m = h.match(/^recipe-(\d+)$/);
-  if (m) { view = 'recipe'; rid = +m[1]; }
-  if (!['recipes', 'pick', 'calories', 'cart', 'stores', 'recipe', 'stats', 'admin'].includes(view)) view = 'recipes';
+  const m = h.match(/^recipe-(\d+|u[a-z0-9]+)$/);
+  if (m) { view = 'recipe'; rid = ridOf(m[1]); }
+  const me = h.match(/^edit-(u[a-z0-9]+)$/);
+  if (h === 'new-recipe' || me) view = 'new';
+  if (!['recipes', 'pick', 'calories', 'cart', 'stores', 'recipe', 'stats', 'admin', 'new'].includes(view)) view = 'recipes';
   $$('.view').forEach(v => v.hidden = v.id !== 'v-' + view);
   const navKey = view === 'recipe' ? null : view;
   $$('[data-v]').forEach(a => a.removeAttribute('aria-current'));
   $$('[data-v]').forEach(a => { if (a.dataset.v === navKey) a.setAttribute('aria-current', 'page'); });
-  if (view === 'recipe') renderRecipe(rid); else lastListHash = view;
+  if (view === 'recipe') renderRecipe(rid); else if (view === 'new') renderNewRecipe(me ? me[1] : null); else lastListHash = view;
   if (view === 'pick') renderPick();
   if (view === 'calories') renderDiary();
   if (view === 'cart') { renderCart(); renderOrders(); }
@@ -899,7 +981,7 @@ function card(r, extra = '') {
     <button class="fav" type="button" data-fav="${r.id}" aria-pressed="${favs.has(r.id)}" aria-label="В избранное">${svg('heart')}</button>
     <div class="card-top tint-${r.c}"><span class="emo" aria-hidden="true">${r.emo}</span></div>
     <div class="card-body">
-      <div class="card-cat">${CATS[r.c]}</div>
+      <div class="card-cat">${CATS[r.c]}${r.user ? ` · ${r.user.id === (SESSION && SESSION.user.id) ? 'ваш рецепт' : 'от ' + esc(r.user.name)}` : ''}</div>
       <h3>${esc(r.n)}</h3>
       <p>${esc(r.d)}</p>
       ${extra}
@@ -907,17 +989,15 @@ function card(r, extra = '') {
     </div></article>`;
 }
 document.addEventListener('click', e => {
-  const f = e.target.closest('[data-fav]'); if (f) { e.stopPropagation(); toggleFav(+f.dataset.fav); return; }
+  const f = e.target.closest('[data-fav]'); if (f) { e.stopPropagation(); toggleFav(ridOf(f.dataset.fav)); return; }
   const c = e.target.closest('[data-open]'); if (c) location.hash = 'recipe-' + c.dataset.open;
 });
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-open]')) { e.preventDefault(); location.hash = 'recipe-' + e.target.dataset.open; } });
 
 // ---------- Каталог ----------
-const filt = Object.assign({ q: '', cat: '', method: '', time: 0, sort: 'default', fav: false }, store.get('filters', {}), { q: '', fav: false });
+const filt = Object.assign({ q: '', cat: '', method: '', time: 0, sort: 'default', fav: false, mine: false }, store.get('filters', {}), { q: '', fav: false, mine: false });
 let shown = 24;
-$('#fCount').textContent = R.length + ' ' + plural(R.length, 'рецепт', 'рецепта', 'рецептов');
-$('#stats').innerHTML = [[R.length, 'рецептов'], [Object.keys(CATS).length, 'категорий'], [Object.keys(P).length, 'продуктов в справочнике']].map(([n, t]) => `<div class="stat"><b class="num">${n}</b><span>${t}</span></div>`).join('');
-$('#catChips').innerHTML = `<button class="chip" type="button" data-cat="">Все</button>` + Object.entries(CATS).map(([k, v]) => `<button class="chip" type="button" data-cat="${k}">${v} <span class="muted num">${R.filter(r => r.c === k).length}</span></button>`).join('');
+renderCounts();
 $('#methodChips').innerHTML = `<button class="chip" type="button" data-method="">Любой способ</button>` + METHODS.map(m => `<button class="chip" type="button" data-method="${m}">${m[0].toUpperCase() + m.slice(1)}</button>`).join('');
 $('#catChips').onclick = e => { const b = e.target.closest('[data-cat]'); if (!b) return; filt.cat = b.dataset.cat; shown = 24; renderCatalog(); };
 $('#methodChips').onclick = e => { const b = e.target.closest('[data-method]'); if (!b) return; filt.method = b.dataset.method; shown = 24; renderCatalog(); };
@@ -925,10 +1005,11 @@ $('#q').oninput = e => { filt.q = e.target.value; shown = 24; renderCatalog(); }
 $('#timeSel').onchange = e => { filt.time = +e.target.value; shown = 24; renderCatalog(); };
 $('#sortSel').onchange = e => { filt.sort = e.target.value; renderCatalog(); };
 $('#favOnly').onclick = () => { filt.fav = !filt.fav; shown = 24; renderCatalog(); };
+$('#mineOnly').onclick = () => { filt.mine = !filt.mine; shown = 24; renderCatalog(); };
 $('#moreBtn').onclick = () => { shown += 24; renderCatalog(); };
 function filtered() {
   const words = norm(filt.q).split(/\s+/).filter(Boolean);
-  let list = R.filter(r => (!filt.cat || r.c === filt.cat) && (!filt.method || r.m.includes(filt.method)) && (!filt.time || r.t <= filt.time) && (!filt.fav || favs.has(r.id)) && words.every(w => r.key.includes(w)));
+  let list = R.filter(r => (!filt.cat || r.c === filt.cat) && (!filt.method || r.m.includes(filt.method)) && (!filt.time || r.t <= filt.time) && (!filt.fav || favs.has(r.id)) && (!filt.mine || (r.user && SESSION && r.user.id === SESSION.user.id)) && words.every(w => r.key.includes(w)));
   if (filt.sort === 'time') list = [...list].sort((a, b) => a.t - b.t);
   if (filt.sort === 'kcal') list = [...list].sort((a, b) => a.nut.serving - b.nut.serving);
   if (filt.sort === 'name') list = [...list].sort((a, b) => a.n.localeCompare(b.n, 'ru'));
@@ -938,11 +1019,12 @@ function renderCatalog() {
   store.set('filters', { cat: filt.cat, method: filt.method, time: filt.time, sort: filt.sort });
   $$('#catChips [data-cat]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === filt.cat));
   $$('#methodChips [data-method]').forEach(b => b.setAttribute('aria-pressed', b.dataset.method === filt.method));
-  $('#timeSel').value = filt.time; $('#sortSel').value = filt.sort; $('#favOnly').setAttribute('aria-pressed', filt.fav);
+  $('#timeSel').value = filt.time; $('#sortSel').value = filt.sort; $('#favOnly').setAttribute('aria-pressed', filt.fav); $('#mineOnly').setAttribute('aria-pressed', filt.mine); $('#mineOnly').hidden = !SESSION;
   const list = filtered();
   $('#resultLine').textContent = list.length ? `Найдено: ${list.length}` : '';
   $('#grid').innerHTML = list.length ? list.slice(0, shown).map(r => card(r)).join('') :
-    `<div class="empty"><b>${filt.fav ? 'В избранном пока пусто' : 'Ничего не нашлось'}</b>${filt.fav ? 'Нажми на сердечко у рецепта, чтобы сохранить его здесь.' : 'Попробуй убрать часть фильтров или изменить запрос.'}</div>`;
+    (filt.mine ? `<div class="empty"><b>У вас пока нет своих рецептов</b>Добавьте рецепт — калорийность посчитается автоматически.<div style="margin-top:14px"><a class="btn sm" href="#new-recipe">Добавить рецепт</a></div></div>`
+    : `<div class="empty"><b>${filt.fav ? 'В избранном пока пусто' : 'Ничего не нашлось'}</b>${filt.fav ? 'Нажми на сердечко у рецепта, чтобы сохранить его здесь.' : 'Попробуй убрать часть фильтров или изменить запрос.'}</div>`);
   $('#moreBtn').parentElement.hidden = list.length <= shown;
   $('#moreBtn').textContent = `Показать ещё (${list.length - shown > 0 ? list.length - shown : 0})`;
 }
@@ -953,10 +1035,10 @@ $('#videoRow').innerHTML = VIDEO_PICKS.map(n => R.find(r => r.n === n)).filter(B
 let rServ = {};
 function renderRecipe(id) {
   const r = byId.get(id), el = $('#v-recipe');
-  if (!r) { el.innerHTML = `<a class="back" href="#recipes">${svg('back')}Все рецепты</a><div class="empty"><b>Рецепт не найден</b>Возможно, ссылка устарела.</div>`; return; }
+  if (!r) { el.innerHTML = `<a class="back" href="#recipes">${svg('back')}Все рецепты</a>` + (typeof id === 'string' && !userRecipesLoaded ? '<div class="empty"><span class="spin" aria-hidden="true"></span> Загружаем рецепт…</div>' : `<div class="empty"><b>Рецепт не найден</b>Возможно, его удалили или он доступен только автору.</div>`); return; }
   document.title = r.n + ' — Вкусно дома';
   const serv = rServ[id] || r.s, k = serv / r.s, n = r.nut;
-  const ings = r.i.map(([nm, g, pcs], i) => `<li><input type="checkbox" id="ing${i}" aria-label="${esc(nm)}"><label class="nm" for="ing${i}">${esc(nm[0].toUpperCase() + nm.slice(1))}</label><span class="am num">${fmtAmount(nm, g == null ? null : g * k, pcs == null ? null : pcs * k)}</span></li>`).join('');
+  const ings = r.i.map(([nm, g, pcs, own, src], i) => `<li><input type="checkbox" id="ing${i}" aria-label="${esc(nm)}"><label class="nm" for="ing${i}">${esc(nm[0].toUpperCase() + nm.slice(1))}${src === 'ai' ? ' <span class="src ai" title="Белки, жиры и углеводы оценены ИИ по таблицам химического состава">ИИ</span>' : ''}</label><span class="am num">${fmtAmount(nm, g == null ? null : g * k, pcs == null ? null : pcs * k)}</span></li>`).join('');
   const portionDefault = Math.min(450, Math.round(n.servW / 10) * 10) || 250;
   el.innerHTML = `
     <a class="back" href="#${lastListHash}">${svg('back')}Назад</a>
@@ -966,10 +1048,12 @@ function renderRecipe(id) {
         <div class="eyebrow">${CATS[r.c]} · ${r.m.join(', ')}</div>
         <h1>${esc(r.n)}</h1>
         <p>${esc(r.d)}</p>
+        ${r.user ? `<div class="user-badge">${isMine(r) ? `<span class="pill ok">Ваш рецепт</span><span class="pill ${r.public ? 'ok' : 'warn'}">${r.public ? 'виден всем' : 'виден только вам'}</span>` : `<span class="pill ok">Рецепт пользователя ${esc(r.user.name)}</span>`}<span class="pill ${r.engine === 'ai' ? 'ok' : 'warn'}">${r.engine === 'ai' ? 'калорийность: ИИ-агент + расчёт сервера' : 'калорийность: расчёт сервера'}</span></div>` : ''}
         <div class="r-actions">
           <button class="btn" type="button" id="toCart">${svg('cart')}В корзину</button>
           <button class="btn ghost" type="button" data-fav="${r.id}" aria-pressed="${favs.has(r.id)}">${svg('heart')}Избранное</button>
           <button class="btn ghost" type="button" id="share">Ссылка на рецепт</button>
+          ${isMine(r) ? `<a class="btn ghost" href="#edit-${r.id}">Изменить</a>` : ''}${isMine(r) || (r.user && r.public && ROLE === 'admin') ? `<button class="btn ghost" type="button" id="delRecipe">Удалить</button>` : ''}
         </div>
       </div>
     </div>
@@ -1008,7 +1092,7 @@ function renderRecipe(id) {
           <p class="muted small" style="margin-top:6px">Откроется поиск роликов по названию блюда. Выбирай видео с похожим составом.</p>
           <div class="video-links">${videoLinks(r.n).map(([t, u]) => `<a class="btn ghost sm" href="${u}" target="_blank" rel="noopener">${svg('play')}${t}</a>`).join('')}</div>
         </div>
-        <div class="note"><b>Как посчитано.</b> Белки, жиры и углеводы ингредиентов сложены по справочнику (на 100 г съедобной части): Б ${fmt1(n.raw.p)} · Ж ${fmt1(n.raw.f)} · У ${fmt1(n.raw.c)} г, ${fmt(n.raw.k)} ккал. ${n.heat ? `Блюдо готовится с нагревом, поэтому вычтены потери при тепловой обработке по МУ 4287-86: белки 6 %, жиры 12 %, углеводы 9 %. Итого на всё блюдо: Б ${fmt1(n.p)} · Ж ${fmt1(n.f)} · У ${fmt1(n.c)} г.` : 'Блюдо готовится без нагрева, потерь нет.'} Энергия = 4·Б + 9·Ж + 4·У = <b>${fmt(n.k)} ккал</b>, на порцию ${fmt(n.serving)} ккал. Показатель «на 100 г» отнесён к массе сырых ингредиентов (${fmt(n.w)} г).</div>
+        <div class="note"><b>Как посчитано.</b> Белки, жиры и углеводы ингредиентов сложены по справочнику (на 100 г съедобной части): Б ${fmt1(n.raw.p)} · Ж ${fmt1(n.raw.f)} · У ${fmt1(n.raw.c)} г, ${fmt(n.raw.k)} ккал. ${n.heat ? `Блюдо готовится с нагревом, поэтому вычтены потери при тепловой обработке по МУ 4287-86: белки 6 %, жиры 12 %, углеводы 9 %. Итого на всё блюдо: Б ${fmt1(n.p)} · Ж ${fmt1(n.f)} · У ${fmt1(n.c)} г.` : 'Блюдо готовится без нагрева, потерь нет.'} Энергия = 4·Б + 9·Ж + 4·У = <b>${fmt(n.k)} ккал</b>, на порцию ${fmt(n.serving)} ккал. Показатель «на 100 г» отнесён к массе сырых ингредиентов (${fmt(n.w)} г).${r.user ? ` ${r.engine === 'ai' ? 'Ингредиенты рецепта разобрал ИИ-агент: сопоставил их со справочником и перевёл меры в граммы.' : 'Ингредиенты рецепта разобраны по правилам и сопоставлены со справочником.'}${r.i.some(x => x[4] === 'ai') ? ` Для продуктов вне справочника (${r.i.filter(x => x[4] === 'ai').map(x => esc(x[0])).join(', ')}) белки, жиры и углеводы оценены ИИ по таблицам химического состава, калорийность посчитана по той же формуле.` : ''}` : ''}</div>
       </div>
     </div>`;
   const upd = g => {
@@ -1029,12 +1113,166 @@ function renderRecipe(id) {
     addDiary({ n: r.n, g, k: n.k * f, p: n.p * f, f: n.f * f, c: n.c * f, meal: mealNow(), rid: r.id }, todayKey());
     toast(`${fmt(n.k * f)} ккал добавлено в дневник`);
   };
+  if ($('#delRecipe')) {
+    let armed = false;
+    $('#delRecipe').onclick = async e => {
+      if (!armed) { armed = true; e.target.textContent = 'Точно удалить?'; setTimeout(() => { armed = false; if (e.target.isConnected) e.target.textContent = 'Удалить'; }, 3000); return; }
+      e.target.disabled = true;
+      try { await api('/recipes?id=' + encodeURIComponent(r.sid), { method: 'DELETE' }); removeUserRecipe(r.id); toast('Рецепт удалён'); location.hash = '#recipes'; }
+      catch (err) { toast(err.message); e.target.disabled = false; }
+    };
+  }
   $('#share').onclick = async () => {
     const url = location.href;
     try { await navigator.clipboard.writeText(url); toast('Ссылка скопирована'); } catch { toast('Скопируй адрес из строки браузера'); }
   };
 }
 function plural(n, a, b, c) { n = Math.abs(n) % 100; const n1 = n % 10; if (n > 10 && n < 20) return c; if (n1 > 1 && n1 < 5) return b; if (n1 === 1) return a; return c; }
+
+
+// ---------- Рецепты пользователей ----------
+let userRecipesLoaded = false;
+const isMine = r => !!(r && r.user && SESSION && SESSION.user && r.user.id === SESSION.user.id);
+function fromServer(x) {
+  const r = { id: 'u' + x.id, sid: x.id, n: x.n, c: x.c, m: x.m, t: x.t, s: x.s, d: x.d || '', st: x.st, i: x.i, src: x.src || [],
+    user: { id: x.userId, name: x.userName || 'пользователь' }, public: !!x.public, engine: x.engine };
+  r.nut = nutrition(r); r.emo = emojiFor(r); r.key = norm(r.n + ' ' + r.d + ' ' + r.i.map(y => y[0]).join(' '));
+  return r;
+}
+function upsertUserRecipe(x) {
+  const r = fromServer(x), at = R.findIndex(y => y.id === r.id);
+  if (at >= 0) R[at] = r; else R.unshift(r);
+  byId.set(r.id, r); renderCounts(); renderCatalog(); return r;
+}
+function removeUserRecipe(id) { const at = R.findIndex(y => y.id === id); if (at >= 0) R.splice(at, 1); byId.delete(id); renderCounts(); renderCatalog(); }
+async function loadUserRecipes() {
+  try {
+    const r = await fetch(CONFIG.apiBase + '/recipes', { headers: SESSION && SESSION.token ? { Authorization: 'Bearer ' + SESSION.token } : {} });
+    if (r.ok) { const d = await r.json(); for (const x of d.recipes || []) { const u = fromServer(x); if (!byId.has(u.id)) { R.unshift(u); byId.set(u.id, u); } } }
+  } catch {}
+  userRecipesLoaded = true; renderCounts(); renderCatalog();
+  const h = location.hash.slice(1); if (/^(recipe|edit)-u/.test(h)) route();
+}
+
+// ---------- Форма рецепта и ИИ-агент калорийности ----------
+let draft = null; // { items, engine, model, steps, text, warnings, problems }
+const SRC_LABEL = { catalog: 'справочник', ai: 'оценка ИИ', pantry: 'специя', none: 'нет данных' };
+function itemKcal(it) { return it.grams && it.nut ? energy(it.nut.p, it.nut.f, it.nut.c, it.nut.oa || 0) * it.grams / 100 : 0; }
+function draftNutrition(items, methods, servings) {
+  return nutrition({ i: items.map(it => [it.name, it.grams, it.pcs, it.nut]), m: methods.length ? methods : ['плита'], s: Math.max(1, servings || 1) });
+}
+function renderNewRecipe(editId) {
+  const body = $('#newBody'), back = $('#newBack');
+  back.innerHTML = svg('back') + 'Назад'; back.href = editId ? '#recipe-' + editId : '#recipes';
+  const editing = editId ? byId.get(editId) : null;
+  $('#h-new').textContent = editing ? 'Изменить рецепт' : 'Новый рецепт';
+  if (!SESSION || !SESSION.token || SESSION_BAD) {
+    body.innerHTML = `<div class="panel empty"><b>Войдите, чтобы добавить рецепт</b>Рецепт сохранится в вашем аккаунте, его можно будет открыть с любого устройства.<div style="margin-top:14px"><button class="btn sm" type="button" data-open-login>Войти</button></div></div>`; return;
+  }
+  if (editId && !editing) { body.innerHTML = userRecipesLoaded ? '<div class="panel empty"><b>Рецепт не найден</b></div>' : '<div class="panel empty"><span class="spin" aria-hidden="true"></span> Загружаем рецепт…</div>'; return; }
+  if (editing && !isMine(editing)) { body.innerHTML = '<div class="panel empty"><b>Можно изменять только свои рецепты</b></div>'; return; }
+  const e = editing || { n: '', c: 'main', m: ['плита'], t: 30, s: 2, d: '', st: [], i: [], public: false, src: [] };
+  draft = editing ? { items: editing.i.map(([name, grams, pcs, own, src], k) => ({ line: editing.src[k] || name, name, product: P[name] ? name : null, grams, pcs, toTaste: grams == null, source: src || (P[name] ? 'catalog' : 'none'), nut: P[name] ? { p: P[name].p, f: P[name].f, c: P[name].c, oa: P[name].oa || 0 } : own })),
+    engine: editing.engine, text: editing.src.join('\n'), warnings: [], problems: [] } : null;
+  body.innerHTML = `<form id="newForm" class="new-layout" novalidate>
+    <div class="panel form-grid">
+      <div><label class="lbl" for="nName">Название</label><input class="field" id="nName" maxlength="80" required value="${esc(e.n)}" placeholder="Например: Омлет с сыром"></div>
+      <div class="form-row">
+        <div><label class="lbl" for="nCat">Категория</label><select class="field" id="nCat">${Object.entries(CATS).map(([k, v]) => `<option value="${k}" ${k === e.c ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+        <div class="form-row" style="gap:8px">
+          <div><label class="lbl" for="nTime">Минут</label><input class="field num" id="nTime" type="number" inputmode="numeric" min="1" max="1440" value="${e.t}"></div>
+          <div><label class="lbl" for="nServ">Порций</label><input class="field num" id="nServ" type="number" inputmode="numeric" min="1" max="50" value="${e.s}"></div>
+        </div>
+      </div>
+      <fieldset style="border:0;padding:0;margin:0"><legend class="lbl">Способ приготовления</legend><div class="check-chips" id="nMethods">${METHODS.map(m => `<label><input type="checkbox" value="${m}" ${e.m.includes(m) ? 'checked' : ''}>${m[0].toUpperCase() + m.slice(1)}</label>`).join('')}</div>
+        <p class="hint">От способа зависят потери при нагреве: белки −6 %, жиры −12 %, углеводы −9 %. «Без нагрева» — без потерь.</p></fieldset>
+      <div><label class="lbl" for="nDesc">Короткое описание</label><textarea class="field" id="nDesc" maxlength="300" style="min-height:70px" placeholder="Одной-двумя фразами: что за блюдо">${esc(e.d)}</textarea></div>
+      <div><label class="lbl" for="nIngr">Ингредиенты — по одному на строку</label>
+        <textarea class="field" id="nIngr" rows="8" placeholder="Яйца 4 шт&#10;Молоко 100 мл&#10;Сыр твёрдый 50 г&#10;Соль по вкусу">${esc(draft ? draft.text : '')}</textarea>
+        <div class="filter-row" style="margin-top:10px"><button class="btn green" type="button" id="aiBtn">Рассчитать калорийность</button><span class="hint" id="aiHint">ИИ-агент разберёт строки и сопоставит их со справочником</span></div>
+        <div id="aiOut" aria-live="polite"></div></div>
+      <div><label class="lbl" for="nSteps">Шаги приготовления — каждый с новой строки</label><textarea class="field" id="nSteps" rows="6" placeholder="Взбей яйца с молоком и солью&#10;Вылей на разогретую сковороду&#10;Посыпь сыром и готовь под крышкой 5 минут">${esc(e.st.join('\n'))}</textarea></div>
+      <label class="toggle"><input type="checkbox" id="nPublic" ${e.public ? 'checked' : ''}><span>Показывать рецепт всем пользователям сайта</span></label>
+      <div class="filter-row"><button class="btn" type="submit" id="nSave">${editing ? 'Сохранить изменения' : 'Сохранить рецепт'}</button><a class="btn ghost" href="${editing ? '#recipe-' + editing.id : '#recipes'}">Отмена</a></div>
+      <div id="nMsg"></div>
+    </div>
+    <div class="panel sticky-side" id="nutBox"></div>
+  </form>`;
+  const methods = () => $$('#nMethods input:checked').map(x => x.value);
+  const servings = () => Math.min(50, Math.max(1, parseInt($('#nServ').value, 10) || 1));
+  const stale = () => !draft || draft.text.trim() !== $('#nIngr').value.trim();
+  function renderNut() {
+    const box = $('#nutBox');
+    if (!draft || !draft.items.length) { box.innerHTML = `<h2 style="font-size:1.1rem">Калорийность</h2><p class="muted small" style="margin-top:8px">Впишите ингредиенты и нажмите «Рассчитать калорийность». Здесь появятся ккал на порцию, на 100 г и БЖУ.</p>`; return; }
+    const n = draftNutrition(draft.items, methods(), servings());
+    const ai = draft.items.filter(i => i.source === 'ai').map(i => i.name);
+    const sum = $('#aiSum'); if (sum) sum.innerHTML = `<b class="num">${fmt(n.serving)} ккал</b><span>в порции</span><span class="muted small num">Б ${fmt1(n.p / servings())} · Ж ${fmt1(n.f / servings())} · У ${fmt1(n.c / servings())} г</span>`;
+    box.innerHTML = `<h2 style="font-size:1.1rem">Калорийность</h2>
+      <div class="nut-big num" style="margin-top:8px">${fmt(n.serving)} <span style="font-size:1rem;font-weight:700">ккал в порции</span></div>
+      <p class="muted small num">${fmt(n.per100)} ккал на 100 г · всё блюдо ${fmt(n.k)} ккал · ${fmt(n.w)} г сырых продуктов</p>
+      <div class="nut-grid num"><div><b>${fmt1(n.p / servings())} г</b>белки</div><div><b>${fmt1(n.f / servings())} г</b>жиры</div><div><b>${fmt1(n.c / servings())} г</b>углеводы</div></div>
+      <p class="note">Энергия = 4·Б + 9·Ж + 4·У (МУ 4287-86, ТР ТС 022/2011)${n.heat ? ', с потерями при тепловой обработке: белки 6 %, жиры 12 %, углеводы 9 %' : ', блюдо без нагрева — без потерь'}. Состав продуктов — из справочника сайта${ai.length ? `; для ${esc(ai.join(', '))} — оценка ИИ по таблицам химического состава` : ''}.${stale() ? ' <b>Ингредиенты изменены — пересчитайте.</b>' : ''}</p>`;
+  }
+  function renderDraft() {
+    const out = $('#aiOut');
+    if (!draft) { out.innerHTML = ''; renderNut(); return; }
+    const eng = draft.engine === 'ai'
+      ? `<div class="engine ai">${svg('flame')}<span>Разобрано ИИ-агентом${draft.model ? ` (${esc(draft.model)}${draft.steps > 1 ? `, ${draft.steps} шага с проверкой` : ''})` : ''}. Калорийность посчитана сервером по справочнику. Проверьте граммы — их можно поправить.</span></div>`
+      : `<div class="engine rules"><span>${draft.aiConfigured === false ? 'ИИ не подключён на сервере — строки разобраны по правилам.' : 'Строки разобраны по правилам.'} Проверьте, что каждый ингредиент сопоставлен верно, и поправьте граммы.</span></div>`;
+    out.innerHTML = eng + (draft.warnings || []).map(w => `<div class="msg err">${esc(w)}</div>`).join('') +
+      `<ul class="ai-list">${draft.items.map((it, k) => `<li>
+        <span class="src-line">${esc(it.line)}</span>
+        <span class="nm">${esc(cap(it.name))}<span class="src ${it.source}">${SRC_LABEL[it.source]}</span>${it.note ? `<small>${esc(it.note)}</small>` : ''}${it.source === 'none' && !it.toTaste ? '<small>Нет в справочнике — уточните название и пересчитайте</small>' : ''}</span>
+        ${it.toTaste && it.grams == null ? '<span class="muted small">по вкусу</span><span></span>' : `<input class="field num" type="number" inputmode="decimal" min="1" max="20000" step="any" value="${it.grams ?? ''}" data-ig="${k}" aria-label="Граммы: ${esc(it.name)}"><span class="muted small">г</span>`}
+        <span class="kc">${it.grams && it.nut ? fmt(itemKcal(it)) + ' ккал' : '—'}</span>
+      </li>`).join('')}</ul><div class="nut-inline" id="aiSum" aria-live="polite"></div>` + ((draft.problems || []).length ? `<div class="msg err"><ul>${draft.problems.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>` : '');
+    renderNut();
+  }
+  renderDraft();
+  $('#aiOut').addEventListener('change', ev => {
+    const inp = ev.target.closest('[data-ig]'); if (!inp) return;
+    const it = draft.items[+inp.dataset.ig], g = +inp.value;
+    if (g > 0 && g <= 20000) { it.grams = Math.round(g * 10) / 10; it.pcs = null; it.toTaste = false; } else { toast('Масса — от 1 г до 20 кг'); inp.value = it.grams ?? ''; }
+    renderDraft();
+  });
+  ['#nServ', '#nMethods', '#nIngr'].forEach(sel => $(sel).addEventListener('input', renderNut));
+  $('#nMethods').addEventListener('change', renderNut);
+  $('#aiBtn').onclick = async () => {
+    const text = $('#nIngr').value.trim();
+    if (!text) { toast('Впишите ингредиенты — по одному на строку'); $('#nIngr').focus(); return; }
+    const btn = $('#aiBtn'); btn.disabled = true; btn.innerHTML = '<span class="spin" aria-hidden="true"></span>Считаем…';
+    $('#aiHint').textContent = 'ИИ-агент разбирает ингредиенты, это занимает несколько секунд';
+    try {
+      const d = await api('/recipe-ai', { method: 'POST', body: JSON.stringify({ ingredients: text, methods: methods(), servings: servings() }) });
+      draft = { items: d.items, engine: d.engine, model: d.model, steps: d.steps, aiConfigured: d.aiConfigured, text, warnings: d.warnings, problems: d.problems };
+      renderDraft(); toast(d.problems.length ? 'Посчитано — проверьте отмеченные строки' : 'Калорийность посчитана');
+    } catch (err) { $('#aiOut').innerHTML = `<div class="msg err">${esc(err.message)}</div>`; }
+    finally { btn.disabled = false; btn.textContent = 'Рассчитать калорийность'; $('#aiHint').textContent = 'ИИ-агент разберёт строки и сопоставит их со справочником'; }
+  };
+  $('#newForm').onsubmit = async ev => {
+    ev.preventDefault();
+    const errs = [];
+    const name = $('#nName').value.trim(), steps = $('#nSteps').value.split('\n').map(x => x.trim()).filter(Boolean);
+    if (name.length < 3) errs.push('Название: не короче 3 символов');
+    if (!methods().length) errs.push('Выберите способ приготовления');
+    if (!steps.length) errs.push('Добавьте шаги приготовления');
+    if (!draft) errs.push('Нажмите «Рассчитать калорийность»');
+    else if (stale()) errs.push('Ингредиенты изменены — нажмите «Рассчитать калорийность» ещё раз');
+    if (errs.length) { $('#nMsg').innerHTML = `<div class="msg err" role="alert"><ul>${errs.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`; return; }
+    const btn = $('#nSave'), label = btn.textContent; btn.disabled = true; btn.innerHTML = '<span class="spin" aria-hidden="true"></span>Сохраняем…';
+    const payload = { name, category: $('#nCat').value, methods: methods(), minutes: parseInt($('#nTime').value, 10), servings: servings(),
+      description: $('#nDesc').value.trim(), steps, public: $('#nPublic').checked, engine: draft.engine,
+      items: draft.items.map(it => ({ line: it.line, name: it.name, product: it.product, grams: it.grams, pcs: it.pcs, toTaste: it.toTaste, nut: it.source === 'ai' ? it.nut : null })) };
+    try {
+      const d = await api(editing ? '/recipes?id=' + encodeURIComponent(editing.sid) : '/recipes', { method: editing ? 'PUT' : 'POST', body: JSON.stringify(payload) });
+      const r = upsertUserRecipe(d.recipe); draft = null;
+      toast(editing ? 'Рецепт сохранён' : 'Рецепт добавлен'); location.hash = '#recipe-' + r.id;
+    } catch (err) {
+      const list = err.data && err.data.errors ? err.data.errors : [err.message];
+      $('#nMsg').innerHTML = `<div class="msg err" role="alert"><ul>${list.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+    } finally { btn.disabled = false; btn.textContent = label; }
+  };
+}
 
 // ---------- Подбор по продуктам ----------
 let have = store.get('have', []);
@@ -1158,8 +1396,8 @@ function addItem(n, qty, unit, extra = {}) {
 }
 function addToCart(r, k) {
   for (const [n, g, pcs] of r.i) {
-    if (!g || !isFood(n)) continue;
-    if (pcs && P[n].w) addItem(n, Math.max(1, Math.ceil(pcs * k - 1e-9)), 'шт');
+    if (!g || (P[n] && !isFood(n)) || (!P[n] && !r.user)) continue;
+    if (pcs && P[n] && P[n].w) addItem(n, Math.max(1, Math.ceil(pcs * k - 1e-9)), 'шт');
     else addItem(n, Math.round(g * k), unitsOf(n)[0]);
   }
   if (!cart.recipes.includes(r.n)) cart.recipes.push(r.n);
@@ -1920,5 +2158,7 @@ setInterval(() => { if (!$('#v-admin').hidden && document.visibilityState === 'v
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !$('#v-admin').hidden && ROLE === 'admin') loadStats('admin', { silent: true }); });
 
 // ---------- Запуск ----------
-renderCatalog(); saveCart(); route(); loadMe();
+renderCatalog(); saveCart(); route(); loadMe(); loadUserRecipes();
 </script>
+</body>
+</html>

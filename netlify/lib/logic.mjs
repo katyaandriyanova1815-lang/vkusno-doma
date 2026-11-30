@@ -47,7 +47,7 @@ export function buildOrder(body, user, now = new Date()) {
     const grams = it.unit === 'шт' ? (p && p.w ? it.qty * p.w : null) : it.qty;
     const pricePerKg = p && p.pr ? p.pr : null;
     const cost = pricePerKg && grams != null ? round2(pricePerKg * grams / 1000) : null;
-    return { name: it.name, category: p ? p.g : 'Отсканированные товары', unit: it.unit, qty: it.qty, grams, pricePerKg, cost, code: it.code, inCatalog: !!p };
+    return { name: it.name, category: p ? p.g : (it.code ? 'Отсканированные товары' : 'Другое'), unit: it.unit, qty: it.qty, grams, pricePerKg, cost, code: it.code, inCatalog: !!p };
   });
   const totalCost = round2(items.reduce((a, x) => a + (x.cost || 0), 0));
   const id = now.getTime().toString(36) + '-' + Math.random().toString(36).slice(2, 8);

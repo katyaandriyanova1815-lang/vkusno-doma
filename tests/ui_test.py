@@ -61,8 +61,8 @@ with sync_playwright() as p:
     check('сумма пересчитывается', page.inner_text('#cartCost .big-sum') != cost_before or n0 == 1)
     # Добавление из справочника в штуках
     page.fill('#cartIn', 'яйцо'); page.dispatch_event('#cartIn', 'input'); page.select_option('#cartU', 'шт'); page.fill('#cartG', '10'); page.click('#cartForm button[type=submit]')
-    eggs = page.evaluate("(()=>{const c=JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k=>k.endsWith('_cart'))));return c.items['яйцо']})()")
-    check('добавление из справочника в штуках', eggs and eggs['unit'] == 'шт' and eggs['qty'] >= 10, eggs)
+    eggs = page.evaluate("store.get('cart').items['яйцо']")
+    check('добавление из справочника в штуках', eggs and eggs['unit'] == 'шт' and eggs['qty'] >= 10, str(eggs) + ' ' + page.inner_text('#toast'))
     page.reload(); page.wait_for_selector('.qty')
     check('корзина сохраняется после перезагрузки', page.locator('.rows li.ci').count() == n0)
 

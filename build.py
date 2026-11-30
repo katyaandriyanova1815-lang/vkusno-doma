@@ -91,8 +91,12 @@ data = dict(products=products, pantry=pantry, cats=CATS, methods=METHODS, recipe
 
 # Каталог для сервера: группа, вес штуки и цена Росстата. Сервер считает стоимость заказа только по нему.
 LIQUID = ['вода', 'молоко', 'кефир', 'сливки', 'масло подсолнечное', 'оливковое масло', 'соевый соус']
+# nutrition — состав всех продуктов на 100 г (Б, Ж, У, органические кислоты), вес штуки и синонимы:
+# по нему сервер разбирает ингредиенты новых рецептов и считает их калорийность.
 catalog = {'products': {n: {'g': x['g'], 'w': x['w'], 'pr': x['pr']} for n, x in products.items() if x['g'] != 'Вода'},
-           'liquids': LIQUID}
+           'liquids': LIQUID,
+           'nutrition': {n: {'p': x['p'], 'f': x['f'], 'c': x['c'], 'oa': x['oa'], 'w': x['w'], 'g': x['g'], 'a': x['a']} for n, x in products.items()},
+           'pantry': pantry, 'cats': CATS, 'methods': METHODS}
 (ROOT / 'netlify' / 'lib' / 'catalog.mjs').write_text(
     '// Генерируется build.py из src/products.js — не редактировать вручную.\nexport default '
     + json.dumps(catalog, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
