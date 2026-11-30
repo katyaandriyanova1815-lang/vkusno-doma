@@ -28,6 +28,9 @@ test('разбор по правилам: меры, штуки, «по вкус�
   assert.equal(g['куриное филе'], 500); assert.equal(g['яйцо'], 110); assert.equal(g['молоко'], 200);
   assert.equal(g['сахар'], 90); assert.equal(g['картофель'], 1500); assert.equal(g['чеснок'], 15); assert.equal(g['сметана'], 100);
   assert.ok(r.find(x => x.name === 'соль').toTaste);
+  assert.equal(rulesAnalyze('творог 0,1 -200г')[0].grams, 200);       // жирность и тире — не диапазон
+  assert.equal(rulesAnalyze('Помидоры 2-3 шт')[0].pcs, 2.5);           // а это диапазон
+  assert.equal(rulesAnalyze('Сметана 15% - 100 г')[0].grams, 100);
   assert.equal(rulesAnalyze('Киноа 100 г')[0].product, null);           // не путать с «кинза»
   assert.equal(rulesAnalyze('Огурцов 2 шт')[0].product, 'огурцы');
 });
