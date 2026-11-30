@@ -28,6 +28,8 @@ test('разбор по правилам: меры, штуки, «по вкус�
   assert.equal(g['куриное филе'], 500); assert.equal(g['яйцо'], 110); assert.equal(g['молоко'], 200);
   assert.equal(g['сахар'], 90); assert.equal(g['картофель'], 1500); assert.equal(g['чеснок'], 15); assert.equal(g['сметана'], 100);
   assert.ok(r.find(x => x.name === 'соль').toTaste);
+  assert.equal(rulesAnalyze('Киноа 100 г')[0].product, null);           // не путать с «кинза»
+  assert.equal(rulesAnalyze('Огурцов 2 шт')[0].product, 'огурцы');
 });
 
 test('калорийность считается той же формулой, что у рецептов сайта (борщ — 295 ккал на порцию)', () => {

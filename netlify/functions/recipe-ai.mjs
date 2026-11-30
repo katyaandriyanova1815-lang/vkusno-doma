@@ -31,7 +31,12 @@ export default handler(async req => {
     else {
       await usage.set(key, { n: used + 1 });
       try { ({ items, problems, model, steps } = await aiAnalyze(lines.join('\n'))); engine = 'ai'; }
-      catch (e) { console.error('[vkusno-doma] ai', e); warnings.push('ИИ сейчас недоступен — ингредиенты разобраны по правилам. Проверьте результат.'); }
+      catch (e) {
+        console.error('[vkusno-doma] ai', e);
+        warnings.push('ИИ сейчас недоступен — ингредиенты разобраны по правилам. Проверьте результат.');
+        // Администратору показываем причину (код и текст ответа ИИ-сервиса, без ключей), чтобы настроить подключение.
+        if (u.role === 'admin') warnings.push('Для администратора: ' + String(e.name === 'AbortError' ? 'ИИ не ответил за отведённое время' : e.message).slice(0, 300));
+      }
     }
   }
   if (engine === 'rules') {

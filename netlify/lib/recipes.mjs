@@ -51,7 +51,8 @@ export function parseLine(line) {
 const words = s => norm(s).split(/[^а-яa-z]+/).filter(w => w.length >= 3);
 function wordMatch(a, b) {
   let cp = 0; while (cp < a.length && cp < b.length && a[cp] === b[cp]) cp++;
-  return cp >= 3 && cp >= Math.min(a.length, b.length) - 2;
+  const m = Math.min(a.length, b.length);
+  return cp >= 3 && cp >= m - 2 && (m <= 4 || cp >= 4); // «яйца»≈«яйцо», «огурцов»≈«огурец», но «киноа»≠«кинза»
 }
 const PHRASES = [];
 for (const [name, x] of Object.entries(N)) for (const ph of [name, ...(x.a || [])]) PHRASES.push({ name, ph: norm(ph), w: words(ph) });
