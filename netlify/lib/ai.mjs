@@ -50,12 +50,34 @@ const ITEM_SCHEMA = {
   },
   required: ['line', 'name', 'product', 'grams', 'to_taste']
 };
+// Упрощённая схема для OpenAI-совместимых сервисов: без типов «значение или null» — их поддерживают не все (YandexGPT).
+// Отсутствие значения передаётся пустой строкой / нулём, сервер всё равно проверяет каждую позицию.
+const ITEM_SCHEMA_SIMPLE = {
+  type: 'object',
+  properties: {
+    line: { type: 'string', description: 'исходная строка' },
+    name: { type: 'string' },
+    product: { type: 'string', description: 'точное название из справочника или пустая строка' },
+    grams: { type: 'number', description: 'масса в граммах, 0 если «по вкусу»' },
+    pieces: { type: 'number', description: 'число штук, 0 если не в штуках' },
+    to_taste: { type: 'boolean' },
+    protein: { type: 'number', description: 'белки на 100 г — только если product пустой' },
+    fat: { type: 'number', description: 'жиры на 100 г — только если product пустой' },
+    carbs: { type: 'number', description: 'углеводы на 100 г — только если product пустой' },
+    note: { type: 'string' }
+  },
+  required: ['line', 'name', 'product', 'grams', 'to_taste']
+};
+const SIMPLE = { type: 'object', properties: { items: { type: 'array', items: ITEM_SCHEMA_SIMPLE } }, required: ['items'] };
+const fromSimple = x => ({ ...x, product: x.product || null, grams: x.grams > 0 ? x.grams : null, pieces: x.pieces > 0 ? x.pieces : null,
+  custom_nutrition: x.custom_nutrition || (!x.product && [x.protein, x.fat, x.carbs].some(v => v > 0) ? { protein: +x.protein || 0, fat: +x.fat || 0, carbs: +x.carbs || 0 } : null) });
+const JSON_ONLY = '\n\nОтветь ТОЛЬКО JSON-объектом без пояснений: {"items":[{"line":"…","name":"…","product":"название из справочника или пустая строка","grams":число,"pieces":число,"to_taste":false,"protein":число,"fat":число,"carbs":число,"note":"…"}]}. Белки, жиры и углеводы на 100 г заполняй только для продуктов вне справочника.';
 const TOOL = { name: 'submit_ingredients', description: 'Отправить разобранные ингредиенты рецепта', schema: { type: 'object', properties: { items: { type: 'array', items: ITEM_SCHEMA } }, required: ['items'] } };
 
-const toItem = x => ({
+const toItem = x0 => { const x = fromSimple(x0); return {
   line: x.line, name: x.name, product: x.product || null, grams: x.grams, pcs: x.pieces ?? null, toTaste: !!x.to_taste, note: x.note,
   nut: x.custom_nutrition ? { p: x.custom_nutrition.protein, f: x.custom_nutrition.fat, c: x.custom_nutrition.carbs } : null
-});
+}; };
 function check(rawItems) {
   const items = [], problems = [];
   for (const x of rawItems || []) { const r = normalizeItem(toItem(x || {})); if (r.item) items.push(r.item); problems.push(...r.problems); }
@@ -91,20 +113,29 @@ export async function aiAnalyze(text, { budgetMs = 8500, provider = aiProvider()
     result = check(use.input.items);
     if (result.problems.length && left() > budgetMs * 0.45) {
       msgs.push({ role: 'assistant', content: res.content }, { role: 'user', content: [{ type: 'tool_result', tool_use_id: use.id, is_error: true, content: 'Сервер нашёл ошибки, исправь и отправь список целиком:\n' + result.problems.join('\n') }] });
-      res = await call(msgs); steps++;
-      use = (res.content || []).find(b => b.type === 'tool_use');
-      if (use) { const again = check(use.input.items); if (again.problems.length <= result.problems.length) result = again; }
+      try {
+        res = await call(msgs); steps++;
+        use = (res.content || []).find(b => b.type === 'tool_use');
+        if (use) { const again = check(use.input.items); if (again.problems.length <= result.problems.length) result = again; }
+      } catch (e) { console.error('[vkusno-doma] ai repair step', e.message); }
     }
   } else {
     const base = process.env.AI_BASE_URL.replace(/\/+$/, '');
     const headers = { authorization: 'Bearer ' + process.env.AI_API_KEY, ...(process.env.AI_PROJECT ? { 'OpenAI-Project': process.env.AI_PROJECT } : {}) };
-    let forced = true;
+    // Режимы по убыванию строгости: принудительный вызов инструмента → инструмент по выбору модели → ответ JSON-текстом.
+    // Сервисы с частичной совместимостью (YandexGPT) могут отвергать первые режимы с кодом 400 — тогда пробуем следующий.
+    const MODES = ['forced', 'auto', 'json'];
+    let mode = 0;
     const call = async msgs => {
-      const req = { model: provider.model, temperature: 0, messages: msgs,
-        tools: [{ type: 'function', function: { name: TOOL.name, description: TOOL.description, parameters: TOOL.schema } }],
-        tool_choice: forced ? { type: 'function', function: { name: TOOL.name } } : 'auto' };
+      const m = MODES[mode];
+      const req = { model: provider.model, temperature: 0,
+        messages: m === 'json' ? msgs.map((x, i) => i === 0 ? { ...x, content: x.content + JSON_ONLY } : x) : msgs };
+      if (m !== 'json') {
+        req.tools = [{ type: 'function', function: { name: TOOL.name, description: TOOL.description, parameters: SIMPLE } }];
+        req.tool_choice = m === 'forced' ? { type: 'function', function: { name: TOOL.name } } : 'auto';
+      }
       try { return await post(base + '/chat/completions', headers, req, left()); }
-      catch (e) { if (forced && /ответил 400/.test(e.message) && left() > 2000) { forced = false; return call(msgs); } throw e; } // сервис без принудительного вызова инструмента
+      catch (e) { if (/ответил 400/.test(e.message) && mode < MODES.length - 1 && left() > 2000) { mode++; return call(msgs); } throw e; }
     };
     const msgs = [{ role: 'system', content: SYSTEM }, { role: 'user', content: user }];
     const args = m => {
@@ -119,10 +150,12 @@ export async function aiAnalyze(text, { budgetMs = 8500, provider = aiProvider()
     result = check(a.input.items);
     if (result.problems.length && left() > budgetMs * 0.45) {
       const fix = 'Сервер нашёл ошибки, исправь и отправь список целиком:\n' + result.problems.join('\n');
-      msgs.push(msg, a.tc ? { role: 'tool', tool_call_id: a.tc.id, content: fix } : { role: 'user', content: fix });
-      res = await call(msgs); steps++;
-      msg = res.choices && res.choices[0] && res.choices[0].message;
-      try { a = args(msg); const again = check(a.input.items); if (again.problems.length <= result.problems.length) result = again; } catch {}
+      msgs.push(a.tc ? msg : { role: 'assistant', content: msg.content || '' }, a.tc ? { role: 'tool', tool_call_id: a.tc.id, content: fix } : { role: 'user', content: fix });
+      try {
+        res = await call(msgs); steps++;
+        msg = res.choices && res.choices[0] && res.choices[0].message;
+        a = args(msg); const again = check(a.input.items); if (again.problems.length <= result.problems.length) result = again;
+      } catch (e) { console.error('[vkusno-doma] ai repair step', e.message); }
     }
   }
   return { ...result, model: provider.model, steps };

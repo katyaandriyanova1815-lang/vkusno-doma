@@ -141,3 +141,22 @@ test('ИИ-агент через OpenAI-совместимый API (YandexGPT и
     assert.equal(res.items[0].source, 'catalog'); assert.equal(res.items[0].grams, 200);
   } finally { globalThis.fetch = saved; for (const k of ['AI_API_KEY', 'AI_BASE_URL', 'AI_MODEL', 'AI_PROJECT']) delete process.env[k]; }
 });
+
+test('ИИ-агент: сервис без поддержки инструментов — ответ JSON-текстом (третий режим)', async () => {
+  Object.assign(process.env, { AI_API_KEY: 'k', AI_BASE_URL: 'https://ai.example/v1', AI_MODEL: 'gpt://folder/yandexgpt/latest' });
+  const seen = [], saved = globalThis.fetch;
+  globalThis.fetch = async (url, opt) => {
+    const body = JSON.parse(opt.body); seen.push(body);
+    if (body.tools) return { ok: false, status: 400, json: async () => ({ error: { message: 'tools: unsupported schema' } }) };
+    return { ok: true, status: 200, json: async () => ({ choices: [{ message: { role: 'assistant', content: JSON.stringify({ items: [
+      { line: 'Киноа 100 г', name: 'киноа', product: '', grams: 100, pieces: 0, to_taste: false, protein: 14.1, fat: 6.1, carbs: 57.2 },
+      { line: 'Соль по вкусу', name: 'соль', product: '', grams: 0, pieces: 0, to_taste: true }] }) } }] }) };
+  };
+  try {
+    const res = await aiAnalyze('Киноа 100 г\nСоль по вкусу', { budgetMs: 60000 });
+    assert.equal(seen.length, 3); assert.ok(!seen[2].tools); assert.match(seen[2].messages[0].content, /ТОЛЬКО JSON/);
+    assert.equal(res.problems.length, 0);
+    const k = res.items.find(i => i.name === 'киноа'); assert.equal(k.source, 'ai'); assert.equal(k.kcal, Math.round((4 * 14.1 + 9 * 6.1 + 4 * 57.2) * 10) / 10);
+    assert.equal(res.items.find(i => i.name === 'соль').source, 'pantry');
+  } finally { globalThis.fetch = saved; for (const k of ['AI_API_KEY', 'AI_BASE_URL', 'AI_MODEL']) delete process.env[k]; }
+});
