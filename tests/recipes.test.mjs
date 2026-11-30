@@ -137,6 +137,7 @@ test('ИИ-агент через OpenAI-совместимый API (YandexGPT и
     const res = await aiAnalyze('Гречка 200 г', { budgetMs: 60000 });
     assert.equal(seen[0].url, 'https://ai.example/v1/chat/completions');
     assert.equal(seen[0].headers['OpenAI-Project'], 'folder');
+    assert.equal(seen[0].headers.authorization, 'Bearer k');
     assert.equal(seen.length, 2);
     assert.equal(res.items[0].source, 'catalog'); assert.equal(res.items[0].grams, 200);
   } finally { globalThis.fetch = saved; for (const k of ['AI_API_KEY', 'AI_BASE_URL', 'AI_MODEL', 'AI_PROJECT']) delete process.env[k]; }
@@ -159,4 +160,15 @@ test('ИИ-агент: сервис без поддержки инструмен
     const k = res.items.find(i => i.name === 'киноа'); assert.equal(k.source, 'ai'); assert.equal(k.kcal, Math.round((4 * 14.1 + 9 * 6.1 + 4 * 57.2) * 10) / 10);
     assert.equal(res.items.find(i => i.name === 'соль').source, 'pantry');
   } finally { globalThis.fetch = saved; for (const k of ['AI_API_KEY', 'AI_BASE_URL', 'AI_MODEL']) delete process.env[k]; }
+});
+
+test('ИИ-агент: для Yandex Cloud ключ передаётся как «Api-Key», пробелы по краям убираются', async () => {
+  Object.assign(process.env, { AI_API_KEY: '  AQVNsecret \n', AI_BASE_URL: ' https://ai.api.cloud.yandex.net/v1 ', AI_MODEL: 'gpt://b1/yandexgpt/latest', AI_PROJECT: 'b1' });
+  let h, u; const saved = globalThis.fetch;
+  globalThis.fetch = async (url, opt) => { h = opt.headers; u = url; return { ok: true, status: 200, json: async () => ({ choices: [{ message: { tool_calls: [{ id: 'c', function: { name: 'submit_ingredients', arguments: JSON.stringify({ items: [{ line: 'Гречка 200 г', name: 'гречка', product: 'гречка', grams: 200, to_taste: false }] }) } }] } }] }) }; };
+  try {
+    await aiAnalyze('Гречка 200 г', { budgetMs: 60000 });
+    assert.equal(u, 'https://ai.api.cloud.yandex.net/v1/chat/completions');
+    assert.equal(h.authorization, 'Api-Key AQVNsecret'); assert.equal(h['x-folder-id'], 'b1');
+  } finally { globalThis.fetch = saved; for (const k of ['AI_API_KEY', 'AI_BASE_URL', 'AI_MODEL', 'AI_PROJECT']) delete process.env[k]; }
 });

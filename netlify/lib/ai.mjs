@@ -120,8 +120,11 @@ export async function aiAnalyze(text, { budgetMs = 8500, provider = aiProvider()
       } catch (e) { console.error('[vkusno-doma] ai repair step', e.message); }
     }
   } else {
-    const base = process.env.AI_BASE_URL.replace(/\/+$/, '');
-    const headers = { authorization: 'Bearer ' + process.env.AI_API_KEY, ...(process.env.AI_PROJECT ? { 'OpenAI-Project': process.env.AI_PROJECT } : {}) };
+    const base = process.env.AI_BASE_URL.trim().replace(/\/+$/, '');
+    // Yandex Cloud принимает API-ключ в своём формате «Authorization: Api-Key <ключ>», остальные сервисы — «Bearer <ключ>».
+    const key = String(process.env.AI_API_KEY).trim(), yandex = /\.yandex\.net/i.test(base);
+    const headers = { authorization: (yandex ? 'Api-Key ' : 'Bearer ') + key,
+      ...(process.env.AI_PROJECT ? { 'OpenAI-Project': process.env.AI_PROJECT.trim(), ...(yandex ? { 'x-folder-id': process.env.AI_PROJECT.trim() } : {}) } : {}) };
     // Режимы по убыванию строгости: принудительный вызов инструмента → инструмент по выбору модели → ответ JSON-текстом.
     // Сервисы с частичной совместимостью (YandexGPT) могут отвергать первые режимы с кодом 400 — тогда пробуем следующий.
     const MODES = ['forced', 'auto', 'json'];
